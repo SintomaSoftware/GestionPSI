@@ -137,6 +137,45 @@
                 }
             });
         })();
+
+        // ============================================================
+        // #39 Copia de foto, plan y datos de la app (solo la usa el iPhone),
+        // para que al abrir se vea todo al instante. Se borra al cerrar sesión.
+        // Android nunca manda estos avisos.
+        // ============================================================
+        (function () {
+            const CLAVE_COPIA = 'psi_copia_app';
+            if (params.get('logout') === '1') localStorage.removeItem(CLAVE_COPIA);
+
+            window.addEventListener('message', function (event) {
+                const d = event.data;
+                if (!d || !d.accion) return;
+                if (d.accion === 'cerrarSesion') { localStorage.removeItem(CLAVE_COPIA); return; }
+
+                let host = '';
+                try { host = new URL(event.origin).hostname; } catch (e) { return; }
+                if (!host.endsWith('.googleusercontent.com')) return;
+
+                if (d.accion === 'psiGuardarCopia' && d.email && d.datos && typeof d.datos === 'object') {
+                    try {
+                        localStorage.setItem(CLAVE_COPIA, JSON.stringify({ email: d.email, datos: d.datos }));
+                    } catch (e) {
+                        localStorage.removeItem(CLAVE_COPIA); // si no entra, mejor no dejar una copia vieja
+                    }
+                }
+
+                if (d.accion === 'psiPedirCopia' && d.email && event.source) {
+                    let guardada = null;
+                    try { guardada = JSON.parse(localStorage.getItem(CLAVE_COPIA) || 'null'); } catch (e) { guardada = null; }
+                    const esDelMismo = guardada && String(guardada.email).toLowerCase() === String(d.email).toLowerCase();
+                    event.source.postMessage({
+                        accion: 'psiCopia',
+                        email: esDelMismo ? guardada.email : null,
+                        datos: esDelMismo ? guardada.datos : null
+                    }, event.origin);
+                }
+            });
+        })();
     </script>
 </body>
 </html>
