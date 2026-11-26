@@ -99,6 +99,44 @@
                 window.location.replace(window.location.href.split('?')[0]);
             }
         });
+
+        // ============================================================
+        // #39 Copia de los cambios de agenda sin sincronizar.
+        // Solo la usa el iPhone: Safari borra lo que guarda la app al cerrarla,
+        // pero lo que guarda esta página se conserva. Android nunca manda estos avisos.
+        // ============================================================
+        (function () {
+            const CLAVE_COLA = 'psi_cola_pendientes';
+            if (params.get('logout') === '1') localStorage.removeItem(CLAVE_COLA);
+
+            window.addEventListener('message', function (event) {
+                const d = event.data;
+                if (!d || !d.accion) return;
+                if (d.accion === 'cerrarSesion') { localStorage.removeItem(CLAVE_COLA); return; }
+
+                let host = '';
+                try { host = new URL(event.origin).hostname; } catch (e) { return; }
+                if (!host.endsWith('.googleusercontent.com')) return;
+
+                if (d.accion === 'psiGuardarCola' && d.email) {
+                    let cola = [];
+                    try { cola = JSON.parse(d.cola || '[]'); } catch (e) { cola = []; }
+                    if (Array.isArray(cola) && cola.length) {
+                        localStorage.setItem(CLAVE_COLA, JSON.stringify({ email: d.email, cola: d.cola }));
+                    } else {
+                        localStorage.removeItem(CLAVE_COLA);
+                    }
+                }
+
+                if (d.accion === 'psiPedirCola' && d.email && event.source) {
+                    let guardada = null;
+                    try { guardada = JSON.parse(localStorage.getItem(CLAVE_COLA) || 'null'); } catch (e) { guardada = null; }
+                    if (guardada && String(guardada.email).toLowerCase() === String(d.email).toLowerCase()) {
+                        event.source.postMessage({ accion: 'psiCola', email: guardada.email, cola: guardada.cola }, event.origin);
+                    }
+                }
+            });
+        })();
     </script>
 </body>
 </html>
