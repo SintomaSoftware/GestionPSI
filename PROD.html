@@ -91,6 +91,16 @@
                 iframe.src = SCRIPT_URL + '?ga=' + encodeURIComponent(dato);
             }
         };
+        // Android avisa acá (página de afuera) cuando el ingreso con Google no terminó:
+        // mostrarErrorLogin('Error: <código>') o ('No se pudo validar tu cuenta de Google.').
+        // Recargamos el iframe con ?le=<código> y la app muestra el aviso amable y lo anota.
+        window.mostrarErrorLogin = function(mensaje) {
+            const iframe = document.getElementById('appFrame');
+            if (!iframe) return;
+            const coincide = String(mensaje || '').match(/(\d+)/);
+            const codigo = coincide ? coincide[1].slice(0, 10) : 'sintoken';
+            iframe.src = SCRIPT_URL + '?le=' + encodeURIComponent(codigo);
+        };
  window.addEventListener('message', function(event) {
             if (event.data && event.data.accion === 'cerrarSesion') {
                 localStorage.removeItem('usuario_gestion_psi');
