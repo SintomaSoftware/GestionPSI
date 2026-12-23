@@ -470,11 +470,11 @@
       input.value = decodeURIComponent(emailParam);
     }
 
-    // Si volvió desde MP con pago exitoso, mostrar mensaje
-    if (estado === 'ok') {
+    // Si volvió desde MP después de suscribirse, mostrar la confirmación (estado=ok viene en el back_url del plan)
+    if ((estado || '').startsWith('ok') || params.has('preapproval_id')) {
       document.querySelector('.suscripcion-container').innerHTML = `
         <div class="suscripcion-header">
-          <p class="section-label" style="color:#2ecc71;">¡Pago exitoso!</p>
+          <p class="section-label" style="color:#2ecc71;">¡Suscripción confirmada!</p>
           <h1>Tu suscripción está activa</h1>
           <p>Ya podés volver a la app: en unos segundos vas a ver tu plan activo en "Mi plan".</p>
         </div>
