@@ -217,6 +217,33 @@
 
 #btnEliminarArchivo:hover { color: white; }
     </style>
+<!-- PAÍS: Argentina ve la página de siempre; fuera de Argentina se aplican los textos neutros (data-neutro) y se oculta lo argentino (data-solo-ar).
+     Se decide por la zona horaria del dispositivo. Los buscadores ven siempre la versión argentina. Para probar: ?pais=mx o ?pais=ar -->
+<script>
+(function () {
+  var fuera = false;
+  try {
+    var q = (/[?&]pais=([a-z]{2})/i.exec(location.search) || [])[1];
+    if (q) fuera = q.toLowerCase() !== 'ar';
+    else {
+      var z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      var bot = /bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|inspection/i.test(navigator.userAgent);
+      var ar = /^America\/(Argentina\/|Buenos_Aires$|Catamarca$|Cordoba$|Jujuy$|Mendoza$|Rosario$)/.test(z);
+      fuera = !bot && !ar && /^(America|Europe|Pacific|Atlantic|Asia|Africa|Australia|Indian|Antarctica|Arctic)\//.test(z);
+    }
+  } catch (e) {}
+  if (fuera) document.documentElement.className += ' fuera-ar preparando';
+})();
+</script>
+<style>
+  .fuera-ar [data-solo-ar] { display: none !important; }
+  [data-pendiente] { display: none !important; } /* tutoriales sin video cargado: quitar data-pendiente cuando exista */
+  html:not(.fuera-ar) [data-solo-fuera] { display: none !important; }
+  .preparando body { visibility: hidden; }
+  .help-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+  .help-grid .card { flex: 0 1 calc(33.333% - 20px); box-sizing: border-box; }
+  @media (max-width: 900px) { .help-grid .card { flex-basis: calc(50% - 8px); } }
+</style>
 </head>
 <body>
 
@@ -229,7 +256,7 @@
     <div class="main-container">
         <header class="header">
             <h1>Ayuda y <span>Tutoriales</span></h1>
-            <p>Todo lo que necesitás saber para potenciar tu consultorio.</p>
+            <p data-neutro="Todo lo que necesitas saber para potenciar tu consultorio.">Todo lo que necesitás saber para potenciar tu consultorio.</p>
         </header>
 
         <div class="help-grid">
@@ -245,30 +272,30 @@
             </a>
             <a href="ayuda-agenda.html" class="card">
                 <i class="fas fa-calendar-alt"></i>
-                <h3>Agenda y Turnos</h3>
-                <p>Cómo gestionar los turnos y sacarle provecho a la agenda.</p>
+                <h3 data-neutro="Agenda y citas">Agenda y Turnos</h3>
+                <p data-neutro="Cómo gestionar las citas y sacarle provecho a la agenda.">Cómo gestionar los turnos y sacarle provecho a la agenda.</p>
             </a>
             <a href="ayuda-finanzas.html" class="card">
                 <i class="fas fa-dollar-sign"></i>
                 <h3>Control Financiero</h3>
-                <p>Resúmenes de tus finanzas y seguimiento de morosos.</p>
+                <p data-neutro="Resúmenes de tus finanzas y seguimiento de deudores.">Resúmenes de tus finanzas y seguimiento de morosos.</p>
             </a>
-            <a href="ayuda-pacientes.html" class="card">
+            <a href="ayuda-pacientes.html" class="card" data-pendiente>
                 <i class="fas fa-users"></i>
                 <h3>Pacientes</h3>
                 <p>Altas, autorizaciones y fichas personales.</p>
             </a>
             <a href="ayuda-prepagas.html" class="card">
                 <i class="fas fa-building"></i>
-                <h3>Prepagas</h3>
-                <p>Configurá las prepagas con las que trabajás.</p>
+                <h3 data-neutro="Seguros de salud">Prepagas</h3>
+                <p data-neutro="Configura los seguros con los que trabajas.">Configurá las prepagas con las que trabajás.</p>
             </a>
         </div>
 
         <section class="faq-section">
             <div class="faq-text">
-                <h2>¿Tenés dudas rápidas?</h2>
-                <p>Consultá las Preguntas Frecuentes antes de escribirnos.</p>
+                <h2 data-neutro="¿Tienes dudas rápidas?">¿Tenés dudas rápidas?</h2>
+                <p data-neutro="Consulta las Preguntas Frecuentes antes de escribirnos.">Consultá las Preguntas Frecuentes antes de escribirnos.</p>
             </div>
             <a href="faq.html" class="faq-btn">Ir a F.A.Q. <i class="fas fa-external-link-alt"></i></a>
         </section>
@@ -276,7 +303,7 @@
 <section class="support-section">
             <div class="support-header">
                 <h2>Reportar un problema</h2>
-                <p>Envianos tu consulta y te responderemos a la brevedad por mail.</p>
+                <p data-neutro="Envíanos tu consulta y te responderemos a la brevedad por correo.">Envianos tu consulta y te responderemos a la brevedad por mail.</p>
             </div>
 
             <form id="ayudaForm" class="contact-form">
@@ -300,14 +327,14 @@
                 </div>
                 <div class="form-group full-width">
                     <label>Mensaje detallado</label>
-                    <textarea name="mensaje" rows="5" placeholder="Contanos qué pasó o qué duda tenés..." required></textarea>
+                    <textarea name="mensaje" rows="5" placeholder="Contanos qué pasó o qué duda tenés..." data-neutro-ph="Cuéntanos qué pasó o qué duda tienes..." required></textarea>
                 </div>
                 <div class="form-group full-width">
                     <label>Adjuntar captura (opcional)</label>
                     <div class="file-upload" id="fileUploadArea" onclick="document.getElementById('file').click()">
     <input type="file" id="file" name="archivo" hidden accept="image/*,.pdf">
     <i class="fas fa-cloud-upload-alt" style="font-size: 1.5rem; margin-bottom: 10px; display: block;"></i>
-    Hacé clic para subir una imagen o captura de pantalla
+    <span data-neutro="Haz clic para subir una imagen o captura de pantalla">Hacé clic para subir una imagen o captura de pantalla</span>
 </div>
 <div id="archivoSeleccionado" style="display:none;">
     <i class="fas fa-paperclip"></i>
@@ -340,7 +367,7 @@
     if (!archivo) return;
 
     if (archivo.size > MAX_BYTES) {
-      alert('El archivo supera el límite de 2MB. Por favor seleccioná una imagen más liviana.');
+      alert(/fuera-ar/.test(document.documentElement.className) ? 'El archivo supera el límite de 2MB. Por favor selecciona una imagen más liviana.' : 'El archivo supera el límite de 2MB. Por favor seleccioná una imagen más liviana.');
       this.value = '';
       return;
     }
@@ -408,12 +435,24 @@
       btn.disabled = false;
     })
     .catch(() => {
-      alert('Error de conexión. Por favor intentá nuevamente.');
+      alert(/fuera-ar/.test(document.documentElement.className) ? 'Error de conexión. Por favor intenta nuevamente.' : 'Error de conexión. Por favor intentá nuevamente.');
       btn.innerText = originalText;
       btn.disabled = false;
     });
   }
 </script>
     
+<script>
+(function () {
+  var h = document.documentElement;
+  if (!/fuera-ar/.test(h.className)) return;
+  try {
+    var cada = function (a, f) { Array.prototype.forEach.call(document.querySelectorAll('[' + a + ']'), function (e) { f(e, e.getAttribute(a)); }); };
+    cada('data-neutro', function (e, v) { e.innerHTML = v; });
+    cada('data-neutro-ph', function (e, v) { e.placeholder = v; });
+    cada('data-neutro-href', function (e, v) { e.href = v; });
+  } finally { h.className = h.className.replace(' preparando', ''); }
+})();
+</script>
 </body>
 </html>

@@ -177,6 +177,29 @@
             .faq-cta { padding: 30px 22px; }
         }
     </style>
+<!-- PAÍS: Argentina ve la página de siempre; fuera de Argentina se aplican los textos neutros (data-neutro) y se oculta lo argentino (data-solo-ar).
+     Se decide por la zona horaria del dispositivo. Los buscadores ven siempre la versión argentina. Para probar: ?pais=mx o ?pais=ar -->
+<script>
+(function () {
+  var fuera = false;
+  try {
+    var q = (/[?&]pais=([a-z]{2})/i.exec(location.search) || [])[1];
+    if (q) fuera = q.toLowerCase() !== 'ar';
+    else {
+      var z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      var bot = /bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|inspection/i.test(navigator.userAgent);
+      var ar = /^America\/(Argentina\/|Buenos_Aires$|Catamarca$|Cordoba$|Jujuy$|Mendoza$|Rosario$)/.test(z);
+      fuera = !bot && !ar && /^(America|Europe|Pacific|Atlantic|Asia|Africa|Australia|Indian|Antarctica|Arctic)\//.test(z);
+    }
+  } catch (e) {}
+  if (fuera) document.documentElement.className += ' fuera-ar preparando';
+})();
+</script>
+<style>
+  .fuera-ar [data-solo-ar] { display: none !important; }
+  html:not(.fuera-ar) [data-solo-fuera] { display: none !important; }
+  .preparando body { visibility: hidden; }
+</style>
 </head>
 <body>
 
@@ -189,7 +212,7 @@
     <div class="main-container">
         <header class="header">
             <h1>Preguntas <span>Frecuentes</span></h1>
-            <p>Respuestas rápidas para arrancar y sacarle el máximo provecho a Gestión PSI.</p>
+            <p data-neutro="Respuestas rápidas para empezar y sacarle el máximo provecho a Gestión PSI.">Respuestas rápidas para arrancar y sacarle el máximo provecho a Gestión PSI.</p>
         </header>
 
         <!-- ============================================================ -->
@@ -200,68 +223,68 @@
 
             <div class="faq-item">
                 <button class="faq-question">¿En qué orden tengo que configurar mi consultorio?<i class="fas fa-chevron-down chevron"></i></button>
-                <div class="faq-answer"><div class="faq-answer-inner">
+                <div class="faq-answer"><div class="faq-answer-inner" data-neutro="El orden sugerido es sencillo y va de lo general a lo particular. Primero cargas los &lt;strong&gt;seguros de salud&lt;/strong&gt; con los que trabajas; luego das de alta a tus &lt;strong&gt;pacientes&lt;/strong&gt; y a cada uno le asignas su seguro (o lo dejas como particular); después vas a la &lt;strong&gt;agenda&lt;/strong&gt; y les reservas la cita, dejando bloqueado el espacio si se repite. Con eso tu consultorio ya queda funcionando: solo falta &lt;strong&gt;cargar la sesión&lt;/strong&gt; cuando termines cada atención. Es la dinámica que te recomendamos, pero puedes adaptarla a tu ritmo.">
                     El orden sugerido es sencillo y va de lo general a lo particular. Primero cargás las <strong>prepagas</strong> con las que trabajás; luego das de alta a tus <strong>pacientes</strong> y a cada uno le asignás su prepaga (o lo dejás como particular); después vas a la <strong>agenda</strong> y les reservás el turno, dejando bloqueado el espacio si es recurrente. Con eso tu consultorio ya queda funcionando: solo resta <strong>cargar la sesión</strong> cuando termines cada atención. Es la dinámica que te recomendamos, pero podés adaptarla a tu ritmo.
                 </div></div>
             </div>
 
             <div class="faq-item">
-                <button class="faq-question">Si solo atiendo pacientes particulares, ¿necesito cargar prepagas?<i class="fas fa-chevron-down chevron"></i></button>
-                <div class="faq-answer"><div class="faq-answer-inner">
+                <button class="faq-question"><span data-neutro="Si solo atiendo pacientes particulares, ¿necesito cargar seguros?">Si solo atiendo pacientes particulares, ¿necesito cargar prepagas?</span><i class="fas fa-chevron-down chevron"></i></button>
+                <div class="faq-answer"><div class="faq-answer-inner" data-neutro="No hace falta. La carga de seguros es solo para quienes trabajan con ellos. Si atiendes únicamente en forma particular, puedes saltarte ese paso e ir directamente a cargar tus pacientes y agendar citas.">
                     No hace falta. La carga de prepagas es solo para quienes trabajan con obras sociales o coberturas. Si atendés únicamente en forma particular, podés saltear ese paso e ir directamente a cargar tus pacientes y agendar turnos.
                 </div></div>
             </div>
 
             <div class="faq-item">
-                <button class="faq-question">Trabajo con distintos planes de una misma prepaga que me liquidan diferente. ¿Cómo los cargo?<i class="fas fa-chevron-down chevron"></i></button>
-                <div class="faq-answer"><div class="faq-answer-inner">
+                <button class="faq-question"><span data-neutro="Trabajo con distintos planes de un mismo seguro que me pagan diferente. ¿Cómo los cargo?">Trabajo con distintos planes de una misma prepaga que me liquidan diferente. ¿Cómo los cargo?</span><i class="fas fa-chevron-down chevron"></i></button>
+                <div class="faq-answer"><div class="faq-answer-inner" data-neutro="Lo recomendable es dar de alta cada plan como un seguro distinto y dejarlo claro en el nombre. Por ejemplo, &lt;strong&gt;&quot;Seguro Norte - Oro&quot;&lt;/strong&gt; y &lt;strong&gt;&quot;Seguro Norte - Azul&quot;&lt;/strong&gt; por separado. De esa forma puedes cargar el importe que te paga cada plan de manera independiente y, a futuro, tendrás los reportes separados para cada uno.">
                     Lo recomendable es dar de alta cada plan como una prepaga distinta y dejarlo claro en el nombre. Por ejemplo, <strong>"Galeno - Oro"</strong> y <strong>"Galeno - Azul"</strong> por separado. De esa forma podés cargar el importe que te liquida cada plan de manera independiente y, a futuro, vas a tener los reportes discriminados para cada uno.
                 </div></div>
             </div>
 
             <div class="faq-item">
-                <button class="faq-question">El copago que le cobro al paciente, ¿se configura en la prepaga?<i class="fas fa-chevron-down chevron"></i></button>
-                <div class="faq-answer"><div class="faq-answer-inner">
+                <button class="faq-question"><span data-neutro="El copago que le cobro al paciente, ¿se configura en el seguro?">El copago que le cobro al paciente, ¿se configura en la prepaga?</span><i class="fas fa-chevron-down chevron"></i></button>
+                <div class="faq-answer"><div class="faq-answer-inner" data-neutro="No. En la pantalla del seguro cargas únicamente el importe que &lt;strong&gt;esa institución te paga&lt;/strong&gt; por cada afiliado que atiendes. El copago que eventualmente le cobras al paciente es un valor aparte y se define cuando cargas a cada paciente, porque puede variar de uno a otro.">
                     No. En la pantalla de la prepaga cargás únicamente el importe que <strong>esa institución te liquida</strong> por cada afiliado que atendés. El copago que eventualmente le cobrás al paciente es un valor aparte y se define cuando cargás a cada paciente, porque puede variar de uno a otro.
                 </div></div>
             </div>
 
             <div class="faq-item">
-                <button class="faq-question">¿Qué hago cuando una prepaga actualiza los valores que me liquida?<i class="fas fa-chevron-down chevron"></i></button>
-                <div class="faq-answer"><div class="faq-answer-inner">
+                <button class="faq-question"><span data-neutro="¿Qué hago cuando un seguro actualiza los valores que me paga?">¿Qué hago cuando una prepaga actualiza los valores que me liquida?</span><i class="fas fa-chevron-down chevron"></i></button>
+                <div class="faq-answer"><div class="faq-answer-inner" data-neutro="Cada vez que un seguro te comunique un ajuste, entras a su pantalla de configuración, actualizas el importe y tocas &lt;strong&gt;&quot;Guardar Cambios&quot;&lt;/strong&gt;. A partir de ese momento, las nuevas sesiones tomarán el valor actualizado. Conviene hacerlo apenas te avisan, así tus reportes reflejan siempre lo que realmente te corresponde.">
                     Cada vez que una prepaga te comunique un ajuste, entrás a su pantalla de configuración, actualizás el importe y tocás <strong>"Guardar Cambios"</strong>. A partir de ese momento, las nuevas sesiones tomarán el valor actualizado. Conviene hacerlo apenas te avisan, así tus reportes reflejan siempre lo que realmente te corresponde.
                 </div></div>
             </div>
 
             <div class="faq-item">
-                <button class="faq-question">Dejé de trabajar con una prepaga. ¿Puedo eliminarla?<i class="fas fa-chevron-down chevron"></i></button>
-                <div class="faq-answer"><div class="faq-answer-inner">
+                <button class="faq-question"><span data-neutro="Dejé de trabajar con un seguro. ¿Puedo eliminarlo?">Dejé de trabajar con una prepaga. ¿Puedo eliminarla?</span><i class="fas fa-chevron-down chevron"></i></button>
+                <div class="faq-answer"><div class="faq-answer-inner" data-neutro="Sí, desde el ícono de cesto (rojo) puedes eliminarlo. Si todavía tienes pacientes activos asociados a ese seguro, el sistema te pedirá primero que indiques cómo vas a seguir atendiéndolos —de forma particular o con otra institución—, para que ningún paciente quede sin cobertura asignada.">
                     Sí, desde el ícono de cesto (rojo) podés eliminarla. Si todavía tenés pacientes activos asociados a esa prepaga, el sistema te va a pedir primero que indiques cómo vas a seguir atendiéndolos —de forma particular o con otra institución—, para que ningún paciente quede sin cobertura asignada.
                 </div></div>
             </div>
 
             <div class="faq-item">
-                <button class="faq-question">¿Cómo agendo un turno que se repite todas las semanas?<i class="fas fa-chevron-down chevron"></i></button>
-                <div class="faq-answer"><div class="faq-answer-inner">
+                <button class="faq-question"><span data-neutro="¿Cómo agendo una cita que se repite todas las semanas?">¿Cómo agendo un turno que se repite todas las semanas?</span><i class="fas fa-chevron-down chevron"></i></button>
+                <div class="faq-answer"><div class="faq-answer-inner" data-neutro="Al crear la cita podrás elegir la &lt;strong&gt;recurrencia&lt;/strong&gt;: única (solo esa fecha), semanal, quincenal o mensual. Si eliges semanal, el espacio queda reservado el mismo día y horario todas las semanas, y solo tendrás que entrar más adelante cuando quieras modificar o mover esa cita puntual.">
                     Al crear el turno vas a poder elegir la <strong>recurrencia</strong>: único (solo esa fecha), semanal, quincenal o mensual. Si elegís semanal, el espacio queda reservado en el mismo día y horario todas las semanas, y solo vas a necesitar entrar a futuro cuando quieras modificar o mover ese turno puntual.
                 </div></div>
             </div>
 
             <div class="faq-item">
                 <button class="faq-question">¿Qué pasa si intento agendar sobre un horario que ya está ocupado?<i class="fas fa-chevron-down chevron"></i></button>
-                <div class="faq-answer"><div class="faq-answer-inner">
+                <div class="faq-answer"><div class="faq-answer-inner" data-neutro="El sistema detecta el conflicto automáticamente y te avisa &lt;strong&gt;con quién y en qué horario&lt;/strong&gt; se está cruzando, para que puedas resolverlo antes de guardar. Así evitas citas dobles y mantienes la agenda ordenada.">
                     El sistema detecta el conflicto automáticamente y te avisa <strong>con quién y en qué horario</strong> se está superponiendo, para que puedas resolverlo antes de guardar. Así evitás dobles turnos y mantenés la agenda ordenada.
                 </div></div>
             </div>
 
             <div class="faq-item">
                 <button class="faq-question">¿Puedo enviarles recordatorios por WhatsApp a mis pacientes?<i class="fas fa-chevron-down chevron"></i></button>
-                <div class="faq-answer"><div class="faq-answer-inner">
+                <div class="faq-answer"><div class="faq-answer-inner" data-neutro="Sí. Al generar la cita puedes activar la opción &lt;strong&gt;&quot;Enviar WhatsApp&quot;&lt;/strong&gt;: cuando guardes, se abre el WhatsApp del paciente para que le mandes el recordatorio o el mensaje que quieras. Para que funcione, necesitas haber cargado previamente el número de celular del paciente.">
                     Sí. Al generar el turno podés activar la opción <strong>"Enviar WhatsApp"</strong>: cuando guardes, se abre el WhatsApp del paciente para que le mandes el recordatorio o el mensaje que quieras. Para que funcione, necesitás haber cargado previamente el número de celular del paciente.
                 </div></div>
             </div>
 
-            <div class="faq-item">
+            <div class="faq-item" data-solo-ar>
                 <button class="faq-question">¿Puedo hacer mis facturas de ARCA desde la app?<i class="fas fa-chevron-down chevron"></i></button>
                 <div class="faq-answer"><div class="faq-answer-inner">
                     Sí, si sos <strong>monotributista</strong>. Conectás la app con ARCA una sola vez y después emitís tus <strong>facturas C</strong> desde el celular, por una sesión o por varias juntas. La factura queda en PDF para descargarla o mandársela al paciente por WhatsApp. Si necesitás ayuda con la conexión, la hacemos juntos por WhatsApp.
@@ -270,28 +293,28 @@
 
             <div class="faq-item">
                 <button class="faq-question">¿Qué documentos puedo generar?<i class="fas fa-chevron-down chevron"></i></button>
-                <div class="faq-answer"><div class="faq-answer-inner">
+                <div class="faq-answer"><div class="faq-answer-inner" data-neutro="&lt;strong&gt;Constancias, consentimientos y resúmenes de sesiones&lt;/strong&gt; en PDF, con tu firma y tu sello. Puedes revisar y editar el texto antes de descargarlos o enviarlos por WhatsApp.">
                     <strong>Constancias, consentimientos y resúmenes de sesiones</strong> en PDF, con tu firma y tu sello. Podés revisar y editar el texto antes de descargarlos o enviarlos por WhatsApp.
                 </div></div>
             </div>
 
             <div class="faq-item">
-                <button class="faq-question">¿Cómo sé qué turnos ya tienen la sesión cargada?<i class="fas fa-chevron-down chevron"></i></button>
-                <div class="faq-answer"><div class="faq-answer-inner">
+                <button class="faq-question"><span data-neutro="¿Cómo sé qué citas ya tienen la sesión cargada?">¿Cómo sé qué turnos ya tienen la sesión cargada?</span><i class="fas fa-chevron-down chevron"></i></button>
+                <div class="faq-answer"><div class="faq-answer-inner" data-neutro="En la agenda, las citas que ya tienen la sesión registrada aparecen con una &lt;strong&gt;estrellita&lt;/strong&gt;. Es una forma rápida de detectar si te faltó cargar alguna. Además, tocando una cita con estrellita puedes editar o anular la sesión, por si la registraste con algún error.">
                     En la agenda, los turnos que ya tienen la sesión registrada aparecen con una <strong>estrellita</strong>. Es una forma rápida de detectar si se te pasó cargar alguno. Además, tocando un turno con estrellita podés editar o anular la sesión, por si la registraste con algún error.
                 </div></div>
             </div>
 
             <div class="faq-item">
                 <button class="faq-question">¿Qué es el listado de Deudores y cómo marco una deuda como cobrada?<i class="fas fa-chevron-down chevron"></i></button>
-                <div class="faq-answer"><div class="faq-answer-inner">
+                <div class="faq-answer"><div class="faq-answer-inner" data-neutro="Es la vista donde ves a todos los pacientes que te quedaron debiendo alguna sesión, ordenados de las deudas más antiguas a las más nuevas. Puedes filtrar por un paciente para ver todo lo que te debe. Cuando cobras un saldo pendiente, lo seleccionas y tocas &lt;strong&gt;&quot;Confirmar Cobro&quot;&lt;/strong&gt;: la deuda se cancela y el total de saldos pendientes de la pantalla principal se actualiza solo.">
                     Es la vista donde ves a todos los pacientes que te quedaron debiendo alguna sesión ya consumida, ordenados de las deudas más antiguas a las más nuevas. Podés filtrar por un paciente para ver todo lo que te adeuda. Cuando cobrás un saldo pendiente, lo seleccionás y tocás <strong>"Confirmar Cobro"</strong>: la deuda se cancela y el total de saldos pendientes de la pantalla principal se actualiza solo.
                 </div></div>
             </div>
 
             <div class="faq-item">
                 <button class="faq-question">¿Qué es el monitor de autorizaciones y cómo funciona el semáforo?<i class="fas fa-chevron-down chevron"></i></button>
-                <div class="faq-answer"><div class="faq-answer-inner">
+                <div class="faq-answer"><div class="faq-answer-inner" data-neutro="Es el lugar donde controlas a los pacientes que tienen un límite de sesiones autorizadas por su seguro: cuántas consumieron, cuántas les quedan y desde donde puedes renovar los cupos cuando corresponde. El &lt;strong&gt;semáforo&lt;/strong&gt; te avisa de un vistazo: &lt;strong&gt;rojo&lt;/strong&gt; cuando a un paciente le quedan 1 o 2 sesiones, &lt;strong&gt;amarillo&lt;/strong&gt; cuando le quedan 5 o menos, y &lt;strong&gt;verde&lt;/strong&gt; el resto. Así sabes a quién hay que renovarle la autorización antes de que se quede sin cupo.">
                     Es el lugar donde controlás a los pacientes que tienen un tope de sesiones autorizadas por su prepaga: cuántas consumieron, cuántas les quedan y desde donde podés renovar los cupos cuando corresponde. El <strong>semáforo</strong> te avisa de un vistazo: <strong>rojo</strong> cuando a un paciente le quedan 1 o 2 sesiones, <strong>amarillo</strong> cuando le quedan 5 o menos, y <strong>verde</strong> el resto. Así sabés a quién hay que renovarle la autorización antes de que se quede sin cupo.
                 </div></div>
             </div>
@@ -308,42 +331,42 @@
 
             <div class="faq-item">
                 <button class="faq-question">¿Cuánto cuesta Gestión PSI?<i class="fas fa-chevron-down chevron"></i></button>
-                <div class="faq-answer"><div class="faq-answer-inner">
+                <div class="faq-answer"><div class="faq-answer-inner" data-neutro="Los primeros 30 días son gratis y sin tarjeta. Después, la suscripción es un único plan mensual, sin permanencia, que incluye todas las funciones: pacientes ilimitados, agenda con recurrencias, control financiero completo, gestión de seguros de salud, monitor de autorizaciones, historia clínica, documentos en PDF y acceso desde celular y web. Para conocer el precio en tu país, escríbenos por &lt;a href=&quot;https://wa.me/5491151190062&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; style=&quot;color:#a29bfe; text-decoration:underline;&quot;&gt;WhatsApp&lt;/a&gt;.">
                     La suscripción es un único plan mensual, sin costos ocultos ni compromisos de permanencia, e incluye todas las funciones: pacientes ilimitados, agenda con recurrencias, control financiero completo, gestión de prepagas, monitor de autorizaciones, historia clínica, factura C de ARCA, documentos en PDF y acceso desde celular y web. Podés ver el precio actualizado en la <a href="suscripcion.html" style="color:#a29bfe; text-decoration:underline;">página de Suscripción</a>.
                 </div></div>
             </div>
 
             <div class="faq-item">
                 <button class="faq-question">¿Cómo funciona la prueba gratis?<i class="fas fa-chevron-down chevron"></i></button>
-                <div class="faq-answer"><div class="faq-answer-inner">
+                <div class="faq-answer"><div class="faq-answer-inner" data-neutro="Tus &lt;strong&gt;primeros 30 días de uso son gratis&lt;/strong&gt;. No necesitas cargar ninguna tarjeta para empezar: simplemente descargas la app y la pruebas con tus datos reales, con todas las funciones disponibles. Si no te convence, la desinstalas y listo, &lt;strong&gt;no hay ningún costo oculto&lt;/strong&gt; ni cargo automático. Solo pagas si decides suscribirte para seguir usándola.">
                     Tus <strong>primeros 30 días de uso son gratis</strong>, independientemente de cuándo te suscribas. No necesitás cargar ninguna tarjeta de crédito para empezar: simplemente descargás la app y la probás con tus datos reales, con todas las funciones disponibles. Si no te convence, la desinstalás y listo, <strong>no hay ningún costo oculto</strong> ni cargo automático. Solo pagás si decidís suscribirte para seguir usándola.
                 </div></div>
             </div>
 
             <div class="faq-item">
                 <button class="faq-question">¿Cómo me suscribo y con qué medios puedo pagar?<i class="fas fa-chevron-down chevron"></i></button>
-                <div class="faq-answer"><div class="faq-answer-inner">
+                <div class="faq-answer"><div class="faq-answer-inner" data-neutro="En &lt;strong&gt;iPhone&lt;/strong&gt; te suscribes desde la misma app y pagas con tu cuenta de Apple, en la moneda de tu país. En &lt;strong&gt;Android&lt;/strong&gt; y en la &lt;strong&gt;Web&lt;/strong&gt;, escríbenos por &lt;a href=&quot;https://wa.me/5491151190062&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; style=&quot;color:#a29bfe; text-decoration:underline;&quot;&gt;WhatsApp&lt;/a&gt; y te contamos cómo suscribirte desde tu país.">
                     La suscripción se activa desde la <a href="suscripcion.html" style="color:#a29bfe; text-decoration:underline;">página de Suscripción</a>: ingresás el mismo email con el que entrás a la app y el pago se procesa de forma segura a través de <strong>MercadoPago</strong>. Podés pagar con tarjeta de crédito o débito.
                 </div></div>
             </div>
 
             <div class="faq-item">
                 <button class="faq-question">¿Necesito cargar una tarjeta para empezar?<i class="fas fa-chevron-down chevron"></i></button>
-                <div class="faq-answer"><div class="faq-answer-inner">
+                <div class="faq-answer"><div class="faq-answer-inner" data-neutro="No. Los primeros 30 días de uso no te piden datos de tarjeta ni ningún medio de pago por adelantado. Empiezas a usar la app directamente y solo pagas si decides suscribirte.">
                     No. Los primeros 30 días de uso no te piden datos de tarjeta ni ningún medio de pago por adelantado. Empezás a usar la app directamente y solo cargás tus datos de pago cuando decidís suscribirte.
                 </div></div>
             </div>
 
             <div class="faq-item">
                 <button class="faq-question">¿Qué pasa cuando termina la prueba gratis?<i class="fas fa-chevron-down chevron"></i></button>
-                <div class="faq-answer"><div class="faq-answer-inner">
+                <div class="faq-answer"><div class="faq-answer-inner" data-neutro="Para seguir usando la app con toda tu información ya cargada, activas la suscripción. Si prefieres no continuar, no se te cobra nada.">
                     Para seguir usando la app con toda tu información ya cargada, activás la suscripción desde la <a href="suscripcion.html" style="color:#a29bfe; text-decoration:underline;">página de Suscripción</a>. Si preferís no continuar, no se te cobra nada. <!-- ⚠️ CONFIRMAR: ¿qué sucede con los datos si no se suscribe? ¿quedan guardados, se bloquea el acceso, hay período de gracia? --> 
                 </div></div>
             </div>
 
             <div class="faq-item">
                 <button class="faq-question">¿Puedo cancelar cuando quiera?<i class="fas fa-chevron-down chevron"></i></button>
-                <div class="faq-answer"><div class="faq-answer-inner">
+                <div class="faq-answer"><div class="faq-answer-inner" data-neutro="Sí, no hay permanencia mínima ni penalidades. Puedes dar de baja tu suscripción cuando lo necesites.">
                     Sí, no hay permanencia mínima ni penalidades. Podés dar de baja tu suscripción cuando lo necesites. <!-- ⚠️ CONFIRMAR: cómo se cancela exactamente (desde la app, por mail, desde MercadoPago, etc.) y si el servicio sigue activo hasta fin del período pago. -->
                 </div></div>
             </div>
@@ -360,7 +383,7 @@
 
             <div class="faq-item">
                 <button class="faq-question">¿Cómo se protege la información de mi consultorio?<i class="fas fa-chevron-down chevron"></i></button>
-                <div class="faq-answer"><div class="faq-answer-inner">
+                <div class="faq-answer"><div class="faq-answer-inner" data-neutro="Toda la comunicación entre la app y el servidor viaja por una &lt;strong&gt;conexión cifrada TLS/HTTPS&lt;/strong&gt;, de modo que tus datos circulan de forma privada. La información se almacena en la &lt;strong&gt;infraestructura de Google&lt;/strong&gt; (Google Drive), en un entorno cuyo acceso es administrado exclusivamente por Sintoma Software. Puedes ver el detalle completo en nuestra &lt;a href=&quot;privacy.html&quot; style=&quot;color:#a29bfe; text-decoration:underline;&quot;&gt;Política de Privacidad&lt;/a&gt;.">
                     Toda la comunicación entre la app y el servidor viaja por una <strong>conexión cifrada TLS/HTTPS</strong>, de modo que tus datos circulan de forma privada. La información se almacena en la <strong>infraestructura de Google</strong> (Google Drive), en un entorno cuyo acceso es administrado exclusivamente por Sintoma Software. Podés ver el detalle completo en nuestra <a href="privacy.html" style="color:#a29bfe; text-decoration:underline;">Política de Privacidad</a>.
                 </div></div>
             </div>
@@ -368,13 +391,13 @@
             <div class="faq-item">
                 <button class="faq-question">¿Quién puede ver la información que cargo?<i class="fas fa-chevron-down chevron"></i></button>
                 <div class="faq-answer"><div class="faq-answer-inner">
-                    A tu información se accede iniciando sesión con tu cuenta. Sintoma Software <strong>no vende, alquila ni comparte</strong> tus datos ni los de tus pacientes con empresas de publicidad ni terceros. Los datos sensibles de tus pacientes <strong>no quedan expuestos en texto legible</strong>: se almacenan de forma codificada, orientada a que la información no sea de lectura directa. Solo se procesan para que puedas gestionar tu consultorio, y podés solicitar su eliminación total cuando quieras.
+                    A tu información se accede iniciando sesión con tu cuenta. Sintoma Software <strong>no vende, alquila ni comparte</strong> tus datos ni los de tus pacientes con empresas de publicidad ni terceros. Los datos sensibles de tus pacientes <strong>no quedan expuestos en texto legible</strong>: se almacenan de forma codificada, orientada a que la información no sea de lectura directa. Solo se procesan para que puedas gestionar tu consultorio, <span data-neutro="y puedes solicitar su eliminación total cuando quieras.">y podés solicitar su eliminación total cuando quieras.</span>
                 </div></div>
             </div>
 
             <div class="faq-item">
                 <button class="faq-question">¿Qué pasa si pierdo o cambio de celular?<i class="fas fa-chevron-down chevron"></i></button>
-                <div class="faq-answer"><div class="faq-answer-inner">
+                <div class="faq-answer"><div class="faq-answer-inner" data-neutro="No pierdes nada: tu información queda guardada en la infraestructura de Google, no solo en el teléfono. Por eso, al iniciar sesión con tu mismo email desde otro celular o desde la versión web, encontrarás todos tus datos disponibles tal como los dejaste.">
                     No perdés nada: tu información queda guardada en la infraestructura de Google, no solo en el teléfono. Por eso, al iniciar sesión con tu mismo email desde otro celular o desde la versión web, vas a encontrar todos tus datos disponibles tal como los dejaste.
                 </div></div>
             </div>
@@ -382,7 +405,7 @@
             <div class="faq-item">
                 <button class="faq-question">¿Puedo eliminar mi cuenta y todos mis datos?<i class="fas fa-chevron-down chevron"></i></button>
                 <div class="faq-answer"><div class="faq-answer-inner">
-                    Sí. Podés solicitar la eliminación total de tu cuenta y de todos los registros asociados escribiendo a <strong>contacto@sintomasoftware.com.ar</strong>. El equipo procesa la solicitud en un plazo máximo de <strong>72 horas</strong>.
+                    <span data-neutro="Sí. Puedes solicitar la eliminación total">Sí. Podés solicitar la eliminación total</span> de tu cuenta y de todos los registros asociados escribiendo a <strong>contacto@sintomasoftware.com.ar</strong>. El equipo procesa la solicitud en un plazo máximo de <strong>72 horas</strong>.
                 </div></div>
             </div>
         </div>
@@ -395,21 +418,21 @@
 
             <div class="faq-item">
                 <button class="faq-question">¿En qué dispositivos puedo usar Gestión PSI?<i class="fas fa-chevron-down chevron"></i></button>
-                <div class="faq-answer"><div class="faq-answer-inner">
+                <div class="faq-answer"><div class="faq-answer-inner" data-neutro="Puedes usarla en &lt;strong&gt;Android&lt;/strong&gt; y en &lt;strong&gt;iPhone&lt;/strong&gt;: la descargas desde Google Play o desde el App Store. También puedes abrirla desde la &lt;strong&gt;Web&lt;/strong&gt;, para trabajar con comodidad en la computadora del consultorio.">
                     Podés usarla en <strong>Android</strong> y en <strong>iPhone</strong>: la descargás desde Google Play o desde el App Store. También podés abrirla desde la <strong>Web</strong>, para trabajar cómodo en la computadora del consultorio.
                 </div></div>
             </div>
 
             <div class="faq-item">
                 <button class="faq-question">¿Puedo usar la app en el celular y en la computadora a la vez?<i class="fas fa-chevron-down chevron"></i></button>
-                <div class="faq-answer"><div class="faq-answer-inner">
+                <div class="faq-answer"><div class="faq-answer-inner" data-neutro="Sí. Accedes con tu misma cuenta desde el celular o desde la versión web de escritorio, y tu información está disponible en ambos. Es cómodo para cargar sesiones desde el teléfono entre paciente y paciente, y revisar reportes o gestionar la agenda en una pantalla más grande.">
                     Sí. Accedés con tu misma cuenta desde el celular o desde la versión web de escritorio, y tu información está disponible en ambos. Es cómodo para cargar sesiones desde el teléfono entre paciente y paciente, y revisar reportes o gestionar la agenda en una pantalla más grande.
                 </div></div>
             </div>
 
             <div class="faq-item">
                 <button class="faq-question">¿Desde dónde la descargo?<i class="fas fa-chevron-down chevron"></i></button>
-                <div class="faq-answer"><div class="faq-answer-inner">
+                <div class="faq-answer"><div class="faq-answer-inner" data-neutro="Desde &lt;a href=&quot;https://play.google.com/store/apps/details?id=com.sintomasoftware.gestionpsi&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; style=&quot;color:#a29bfe;&quot;&gt;Google Play&lt;/a&gt; si tienes Android, o desde el &lt;a href=&quot;https://apps.apple.com/app/id6840523110&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; style=&quot;color:#a29bfe;&quot;&gt;App Store&lt;/a&gt; si tienes iPhone. Búscala como &lt;strong&gt;Gestión PSI&lt;/strong&gt;.">
                     Desde <a href="https://play.google.com/store/apps/details?id=com.sintomasoftware.gestionpsi" target="_blank" rel="noopener" style="color:#a29bfe;">Google Play</a> si tenés Android, o desde el <a href="https://apps.apple.com/ar/app/id6840523110" target="_blank" rel="noopener" style="color:#a29bfe;">App Store</a> si tenés iPhone. Buscala como <strong>Gestión PSI</strong>.
                 </div></div>
             </div>
@@ -419,7 +442,7 @@
         <section class="faq-cta">
             <div class="faq-cta-text">
                 <h2>¿No encontraste tu respuesta?</h2>
-                <p>Escribinos y te respondemos a la brevedad por mail.</p>
+                <p data-neutro="Escríbenos y te respondemos a la brevedad por correo.">Escribinos y te respondemos a la brevedad por mail.</p>
             </div>
             <a href="ayuda.html" class="faq-cta-btn">Ir a soporte <i class="fas fa-arrow-right"></i></a>
         </section>
@@ -442,5 +465,17 @@
         });
     </script>
 
+<script>
+(function () {
+  var h = document.documentElement;
+  if (!/fuera-ar/.test(h.className)) return;
+  try {
+    var cada = function (a, f) { Array.prototype.forEach.call(document.querySelectorAll('[' + a + ']'), function (e) { f(e, e.getAttribute(a)); }); };
+    cada('data-neutro', function (e, v) { e.innerHTML = v; });
+    cada('data-neutro-ph', function (e, v) { e.placeholder = v; });
+    cada('data-neutro-href', function (e, v) { e.href = v; });
+  } finally { h.className = h.className.replace(' preparando', ''); }
+})();
+</script>
 </body>
 </html>

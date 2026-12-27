@@ -358,6 +358,29 @@
     footer { padding: 24px 20px; flex-direction: column; align-items: flex-start; }
   }
 </style>
+<!-- PAÍS: Argentina ve la página de siempre; fuera de Argentina se aplican los textos neutros (data-neutro) y se oculta lo argentino (data-solo-ar).
+     Se decide por la zona horaria del dispositivo. Los buscadores ven siempre la versión argentina. Para probar: ?pais=mx o ?pais=ar -->
+<script>
+(function () {
+  var fuera = false;
+  try {
+    var q = (/[?&]pais=([a-z]{2})/i.exec(location.search) || [])[1];
+    if (q) fuera = q.toLowerCase() !== 'ar';
+    else {
+      var z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      var bot = /bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|inspection/i.test(navigator.userAgent);
+      var ar = /^America\/(Argentina\/|Buenos_Aires$|Catamarca$|Cordoba$|Jujuy$|Mendoza$|Rosario$)/.test(z);
+      fuera = !bot && !ar && /^(America|Europe|Pacific|Atlantic|Asia|Africa|Australia|Indian|Antarctica|Arctic)\//.test(z);
+    }
+  } catch (e) {}
+  if (fuera) document.documentElement.className += ' fuera-ar preparando';
+})();
+</script>
+<style>
+  .fuera-ar [data-solo-ar] { display: none !important; }
+  html:not(.fuera-ar) [data-solo-fuera] { display: none !important; }
+  .preparando body { visibility: hidden; }
+</style>
 </head>
 <body>
 
@@ -378,11 +401,25 @@
 
     <div class="suscripcion-header">
       <p class="section-label">Suscripción</p>
-      <h1>Continuá sin interrupciones</h1>
-      <p>Activá tu suscripción mensual y seguí gestionando tu consultorio.</p>
+      <h1 data-neutro="Continúa sin interrupciones">Continuá sin interrupciones</h1>
+      <p data-neutro="Activa tu suscripción mensual y sigue gestionando tu consultorio.">Activá tu suscripción mensual y seguí gestionando tu consultorio.</p>
     </div>
 
-    <div class="suscripcion-card">
+    <div class="suscripcion-card" data-solo-fuera>
+      <span class="card-badge">DESDE TU PAÍS</span>
+      <div class="precio-bloque">
+        <div class="precio-monto" style="font-size:2.2rem;">30 días gratis</div>
+        <p class="precio-nota"><i class="fas fa-info-circle"></i> Sin tarjeta. Después decides si te suscribes.</p>
+      </div>
+      <div class="features-list">
+        <div class="feature-item"><i class="fab fa-apple"></i> En iPhone te suscribes desde la app, en la moneda de tu país</div>
+        <div class="feature-item"><i class="fab fa-android"></i> En Android y en la Web, escríbenos y te contamos cómo suscribirte</div>
+      </div>
+      <hr class="divider">
+      <a href="https://wa.me/5491151190062" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; gap:10px; background:#6c5ce7; color:#fff; text-decoration:none; font-weight:700; padding:15px; border-radius:12px;"><i class="fab fa-whatsapp" style="font-size:1.3rem;"></i> Escríbenos por WhatsApp</a>
+    </div>
+
+    <div class="suscripcion-card" data-solo-ar>
       <span class="card-badge">MENSUAL</span>
 
       <!-- Precio -->
@@ -540,5 +577,17 @@
   }
 </script>
 
+<script>
+(function () {
+  var h = document.documentElement;
+  if (!/fuera-ar/.test(h.className)) return;
+  try {
+    var cada = function (a, f) { Array.prototype.forEach.call(document.querySelectorAll('[' + a + ']'), function (e) { f(e, e.getAttribute(a)); }); };
+    cada('data-neutro', function (e, v) { e.innerHTML = v; });
+    cada('data-neutro-ph', function (e, v) { e.placeholder = v; });
+    cada('data-neutro-href', function (e, v) { e.href = v; });
+  } finally { h.className = h.className.replace(' preparando', ''); }
+})();
+</script>
 </body>
 </html>

@@ -912,6 +912,35 @@
     transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
 </style>
+<!-- PAÍS: Argentina ve la página de siempre; fuera de Argentina se aplican los textos neutros (data-neutro) y se oculta lo argentino (data-solo-ar).
+     Se decide por la zona horaria del dispositivo. Los buscadores ven siempre la versión argentina. Para probar: ?pais=mx o ?pais=ar -->
+<script>
+(function () {
+  var fuera = false;
+  try {
+    var q = (/[?&]pais=([a-z]{2})/i.exec(location.search) || [])[1];
+    if (q) fuera = q.toLowerCase() !== 'ar';
+    else {
+      var z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      var bot = /bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|inspection/i.test(navigator.userAgent);
+      var ar = /^America\/(Argentina\/|Buenos_Aires$|Catamarca$|Cordoba$|Jujuy$|Mendoza$|Rosario$)/.test(z);
+      fuera = !bot && !ar && /^(America|Europe|Pacific|Atlantic|Asia|Africa|Australia|Indian|Antarctica|Arctic)\//.test(z);
+    }
+  } catch (e) {}
+  if (fuera) document.documentElement.className += ' fuera-ar preparando';
+})();
+</script>
+<style>
+  .fuera-ar [data-solo-ar] { display: none !important; }
+  [data-pendiente] { display: none !important; } /* tutoriales sin video cargado: quitar data-pendiente cuando exista */
+  .preparando body { visibility: hidden; }
+  .tutoriales-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+  .tutoriales-grid .tutorial-main-card { flex: 0 1 calc(33.333% - 17px); box-sizing: border-box; }
+  @media (max-width: 900px) { .tutoriales-grid .tutorial-main-card { flex-basis: calc(50% - 13px); } }
+  .fuera-ar .pricing-price { font-size: 2.6rem; }
+  .fuera-ar .pricing-price span { display: block; margin-top: 10px; }
+  @media (min-width: 1000px) { .fuera-ar .screenshots-grid { grid-template-columns: repeat(4, 1fr); } }
+</style>
 </head>
 <body>
 
@@ -925,7 +954,7 @@
   </div>
   <div class="nav-links">
  <a href="ayuda.html" class="nav-link">Tutoriales y Ayuda</a>
-<a href="suscripcion.html" class="nav-link">Suscripción</a>
+<a href="suscripcion.html" class="nav-link" data-solo-ar>Suscripción</a>
 <a href="#cta" class="nav-link nav-link--emphasis">Comenzar gratis</a>
 <a href="https://www.instagram.com/sintomasoftware/" target="_blank" rel="noopener" class="nav-link nav-ig" aria-label="Instagram de Gestión PSI"><i class="fab fa-instagram"></i></a>
   </div>
@@ -937,22 +966,22 @@
     <div class="hero-text">
       <p class="section-label">Para psicólogos y psicoanalistas</p>
       <h1>Tu consultorio,<br><span>finalmente organizado.</span></h1>
-      <p class="hero-lead">Todo lo que necesitás para gestionar tu práctica de forma simple y profesional, desde el celular.</p>
+      <p class="hero-lead" data-neutro="Todo lo que necesitas para gestionar tu práctica de forma simple y profesional, desde el celular.">Todo lo que necesitás para gestionar tu práctica de forma simple y profesional, desde el celular.</p>
       <div class="hero-tags">
         <span class="hero-tag">Agenda</span>
         <span class="hero-tag">Ingresos</span>
         <span class="hero-tag">Deudores</span>
-        <span class="hero-tag">Prepagas</span>
+        <span class="hero-tag" data-neutro="Seguros de salud">Prepagas</span>
         <span class="hero-tag">Autorizaciones</span>
         <span class="hero-tag">Historia clínica</span>
-        <span class="hero-tag">Factura ARCA</span>
+        <span class="hero-tag" data-solo-ar>Factura ARCA</span>
         <span class="hero-tag">Documentos</span>
       </div>
       <div class="hero-store-badges">
         <a class="hero-store-badge" href="https://play.google.com/store/apps/details?id=com.sintomasoftware.gestionpsi&pcampaignid=web_share" target="_blank" rel="noopener" aria-label="Disponible en Google Play">
           <img class="hero-store-img--play" src="https://play.google.com/intl/en_us/badges/static/images/badges/es_badge_web_generic.png" alt="Disponible en Google Play" decoding="async">
         </a>
-        <a class="hero-store-badge" href="https://apps.apple.com/ar/app/id6840523110" target="_blank" rel="noopener" aria-label="Descargar en el App Store">
+        <a class="hero-store-badge" href="https://apps.apple.com/ar/app/id6840523110" data-neutro-href="https://apps.apple.com/app/id6840523110" target="_blank" rel="noopener" aria-label="Descargar en el App Store">
           <img class="hero-store-img--appstore" src="https://developer.apple.com/app-store/marketing/guidelines/images/badge-download-on-the-app-store.svg" alt="Descargar en el App Store" decoding="async">
         </a>
       </div>
@@ -960,8 +989,8 @@
     <!-- Imagen app (hero.jpeg) reservada para una sección inferior: https://sintomasoftware.com.ar/assets/imagenes/hero.jpeg -->
   </div>
   <div class="hero-fig" aria-hidden="true">
-    <img src="https://sintomasoftware.com.ar/assets/imagenes/inicio-celulares.webp" alt="" width="960" height="860" decoding="async">
-    <img src="https://sintomasoftware.com.ar/assets/imagenes/inicio-avisos.webp" alt="" width="960" height="860" decoding="async">
+    <img src="https://sintomasoftware.com.ar/assets/imagenes/inicio-celulares.webp" data-neutro-src="https://sintomasoftware.com.ar/assets/imagenes/inicio-celulares-lat.webp" alt="" width="960" height="860" decoding="async">
+    <img src="https://sintomasoftware.com.ar/assets/imagenes/inicio-avisos.webp" data-neutro-src="https://sintomasoftware.com.ar/assets/imagenes/inicio-avisos-lat.webp" alt="" width="960" height="860" decoding="async">
   </div>
 </section>
 
@@ -969,38 +998,38 @@
 <section class="features" id="features">
   <p class="section-label">Funcionalidades</p>
   <h2 class="section-title">Todo lo que tu consultorio necesita</h2>
-  <p class="section-subtitle">Diseñado específicamente para la realidad del profesional PSI argentino.</p>
+  <p class="section-subtitle" data-solo-ar>Diseñado específicamente para la realidad del profesional PSI argentino.</p>
 
   <div class="features-grid">
     <div class="feature-card">
       <div class="feature-icon"><i class="fas fa-calendar-alt"></i></div>
       <h3>Agenda profesional</h3>
-      <p>Gestioná los turnos y recurrencias. Visualizá toda la semana en un pantallazo. Evitá conflictos horarios y enviá recordatorios por WhatsApp.</p>
+      <p data-neutro="Gestiona las citas y sus repeticiones. Mira toda la semana en una pantalla. Evita conflictos de horario y envía recordatorios por WhatsApp.">Gestioná los turnos y recurrencias. Visualizá toda la semana en un pantallazo. Evitá conflictos horarios y enviá recordatorios por WhatsApp.</p>
     </div>
     <div class="feature-card">
       <div class="feature-icon"><i class="fas fa-dollar-sign"></i></div>
       <h3>Control financiero</h3>
-      <p>Registrá cobros, hacé seguimiento de deudas y visualizá resúmenes diarios, semanales y mensuales por prepaga/particular.</p>
+      <p data-neutro="Registra cobros, da seguimiento a las deudas y consulta resúmenes diarios, semanales y mensuales por seguro o particular.">Registrá cobros, hacé seguimiento de deudas y visualizá resúmenes diarios, semanales y mensuales por prepaga/particular.</p>
     </div>
     <div class="feature-card">
       <div class="feature-icon"><i class="fas fa-users"></i></div>
       <h3>Gestión de Pacientes</h3>
-      <p>Configurá los honorarios/copagos diferenciados por cada paciente. Llevá siempre un registro de cada ajuste realizado y consultá su ficha personal.</p>
+      <p data-neutro="Configura los honorarios y copagos de cada paciente. Lleva siempre un registro de cada ajuste y consulta su ficha personal.">Configurá los honorarios/copagos diferenciados por cada paciente. Llevá siempre un registro de cada ajuste realizado y consultá su ficha personal.</p>
     </div>
     <div class="feature-card">
       <div class="feature-icon"><i class="fas fa-building"></i></div>
-      <h3>Gestión de Prepagas</h3>
-      <p>Gestioná las entidades con las que trabajás y llevá un registro histórico de cuánto te liquida por cada plan. Controlá las preliquidaciones pendientes de cargar y monitoreá en todo momento cuántas sesiones autorizadas le quedan a cada paciente.</p>
+      <h3 data-neutro="Gestión de seguros de salud">Gestión de Prepagas</h3>
+      <p data-neutro="Administra los seguros con los que trabajas y lleva un historial de cuánto te paga cada plan. Controla en todo momento cuántas sesiones autorizadas le quedan a cada paciente.">Gestioná las entidades con las que trabajás y llevá un registro histórico de cuánto te liquida por cada plan. Controlá las preliquidaciones pendientes de cargar y monitoreá en todo momento cuántas sesiones autorizadas le quedan a cada paciente.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon"><i class="fas fa-file-invoice-dollar"></i></div>
-      <h3>Factura C de ARCA</h3>
-      <p>Si sos monotributista, emití tu factura C desde el celular, por una sesión o por todas las del mes, y mandásela al paciente por WhatsApp.</p>
+      <div class="feature-icon"><i class="fas fa-file-invoice-dollar" data-neutro-clase="fas fa-bell"></i></div>
+      <h3 data-neutro="Avisos antes de cada cita">Factura C de ARCA</h3>
+      <p data-neutro="Recibe un recordatorio en tu celular antes de cada cita, con los minutos de anticipación que elijas.">Si sos monotributista, emití tu factura C desde el celular, por una sesión o por todas las del mes, y mandásela al paciente por WhatsApp.</p>
     </div>
     <div class="feature-card">
       <div class="feature-icon"><i class="fab fa-whatsapp"></i></div>
       <h3>WhatsApp con un clic</h3>
-      <p>Recordatorios de turno, avisos de deuda, facturas y documentos. El mensaje ya sale armado, vos solo lo enviás.</p>
+      <p data-neutro="Recordatorios de citas, avisos de deuda y documentos. El mensaje ya sale armado, tú solo lo envías.">Recordatorios de turno, avisos de deuda, facturas y documentos. El mensaje ya sale armado, vos solo lo enviás.</p>
     </div>
     <div class="feature-card">
       <div class="feature-icon"><i class="fas fa-file-signature"></i></div>
@@ -1010,7 +1039,7 @@
     <div class="feature-card">
       <div class="feature-icon"><i class="fas fa-notes-medical"></i></div>
       <h3>Historia clínica</h3>
-      <p>Registrá la sesión, el cobro y la historia clínica de cada paciente en la misma pantalla.</p>
+      <p data-neutro="Registra la sesión, el cobro y la historia clínica de cada paciente en la misma pantalla.">Registrá la sesión, el cobro y la historia clínica de cada paciente en la misma pantalla.</p>
     </div>
   </div>
 </section>
@@ -1025,11 +1054,11 @@
     <div class="screenshots-grid">
       <div>
         <div class="screenshot-frame">
-          <img src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-principal.jpg" alt="Pantalla principal de Gestión PSI: carga de sesión, agenda, deudores y autorizaciones" width="720" height="1280" loading="lazy" decoding="async">
+          <img src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-principal.jpg" data-neutro-src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-principal-lat.jpg" data-neutro-alt="Pantalla principal de Gestión PSI: carga de sesión, agenda, deudores y autorizaciones" alt="Pantalla principal de Gestión PSI: carga de sesión, agenda, deudores y autorizaciones" width="720" height="1280" loading="lazy" decoding="async">
         </div>
         <p class="screenshot-label">Pantalla principal</p>
       </div>
-      <div>
+      <div data-solo-ar>
         <div class="screenshot-frame">
           <img src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-agenda-diaria.jpg" alt="Agenda del día con cada turno a su hora real" width="720" height="1280" loading="lazy" decoding="async">
         </div>
@@ -1037,11 +1066,11 @@
       </div>
       <div>
         <div class="screenshot-frame">
-          <img src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-agenda-semanal.jpg" alt="Agenda semanal con los turnos de cada paciente" width="720" height="1280" loading="lazy" decoding="async">
+          <img src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-agenda-semanal.jpg" data-neutro-src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-agenda-lat.jpg" data-neutro-alt="Agenda semanal con las citas de cada paciente" alt="Agenda semanal con los turnos de cada paciente" width="720" height="1280" loading="lazy" decoding="async">
         </div>
         <p class="screenshot-label">Agenda semanal</p>
       </div>
-      <div>
+      <div data-solo-ar>
         <div class="screenshot-frame">
           <img src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-factura-arca.jpg" alt="Factura C emitida en ARCA desde el celular" width="720" height="1280" loading="lazy" decoding="async">
         </div>
@@ -1049,37 +1078,37 @@
       </div>
       <div>
         <div class="screenshot-frame">
-          <img src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-deudores.jpg" alt="Consulta de deudores con recordatorio por WhatsApp" width="720" height="1280" loading="lazy" decoding="async">
+          <img src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-deudores.jpg" data-neutro-src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-deudores-lat.jpg" data-neutro-alt="Consulta de deudores con recordatorio por WhatsApp" alt="Consulta de deudores con recordatorio por WhatsApp" width="720" height="1280" loading="lazy" decoding="async">
         </div>
         <p class="screenshot-label">Deudores</p>
       </div>
       <div>
         <div class="screenshot-frame">
-          <img src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-resumen-mensual.jpg" alt="Resumen mensual de ingresos por prepaga y particulares" width="720" height="1280" loading="lazy" decoding="async">
+          <img src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-resumen-mensual.jpg" data-neutro-src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-resumen-lat.jpg" data-neutro-alt="Resumen mensual de ingresos por seguro y particulares" alt="Resumen mensual de ingresos por prepaga y particulares" width="720" height="1280" loading="lazy" decoding="async">
         </div>
         <p class="screenshot-label">Resumen mensual</p>
       </div>
       <div>
         <div class="screenshot-frame">
-          <img src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-documentos.jpg" alt="Constancia de asistencia en PDF con firma y sello" width="720" height="1280" loading="lazy" decoding="async">
+          <img src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-documentos.jpg" data-neutro-src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-documentos-lat.jpg" data-neutro-alt="Constancia de asistencia en PDF con firma y sello" alt="Constancia de asistencia en PDF con firma y sello" width="720" height="1280" loading="lazy" decoding="async">
         </div>
         <p class="screenshot-label">Documentos</p>
       </div>
       <div>
         <div class="screenshot-frame">
-          <img src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-whatsapp.jpg" alt="Recordatorio, factura y constancia enviados al paciente por WhatsApp" width="720" height="1280" loading="lazy" decoding="async">
+          <img src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-whatsapp.jpg" data-neutro-src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-whatsapp-lat.jpg" data-neutro-alt="Recordatorio, constancia y aviso de deuda enviados al paciente por WhatsApp" alt="Recordatorio, factura y constancia enviados al paciente por WhatsApp" width="720" height="1280" loading="lazy" decoding="async">
         </div>
         <p class="screenshot-label">WhatsApp</p>
       </div>
       <div>
         <div class="screenshot-frame">
-          <img src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-historia-clinica.jpg" alt="Carga de sesión con cobro e historia clínica" width="720" height="1280" loading="lazy" decoding="async">
+          <img src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-historia-clinica.jpg" data-neutro-src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-historia-lat.jpg" data-neutro-alt="Carga de sesión con cobro e historia clínica" alt="Carga de sesión con cobro e historia clínica" width="720" height="1280" loading="lazy" decoding="async">
         </div>
         <p class="screenshot-label">Sesión e historia clínica</p>
       </div>
       <div>
         <div class="screenshot-frame">
-          <img src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-autorizaciones.jpg" alt="Monitor de sesiones autorizadas por paciente" width="720" height="1280" loading="lazy" decoding="async">
+          <img src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-autorizaciones.jpg" data-neutro-src="https://sintomasoftware.com.ar/assets/imagenes/pantalla-autorizaciones-lat.jpg" data-neutro-alt="Monitor de sesiones autorizadas por paciente" alt="Monitor de sesiones autorizadas por paciente" width="720" height="1280" loading="lazy" decoding="async">
         </div>
         <p class="screenshot-label">Autorizaciones</p>
       </div>
@@ -1109,8 +1138,8 @@
 
     <a href="ayuda-agenda.html" class="tutorial-main-card">
       <i class="fas fa-calendar-alt"></i>
-      <h3>Agenda y Turnos</h3>
-      <p>Cómo gestionar los turnos y sacarle provecho a la agenda.</p>
+      <h3 data-neutro="Agenda y citas">Agenda y Turnos</h3>
+      <p data-neutro="Cómo gestionar las citas y sacarle provecho a la agenda.">Cómo gestionar los turnos y sacarle provecho a la agenda.</p>
     </a>
 
     <a href="ayuda-finanzas.html" class="tutorial-main-card">
@@ -1119,7 +1148,7 @@
       <p>Resúmenes de tus finanzas y seguimiento de deudores.</p>
     </a>
 
-    <a href="ayuda-pacientes.html" class="tutorial-main-card">
+    <a href="ayuda-pacientes.html" class="tutorial-main-card" data-pendiente>
       <i class="fas fa-users"></i>
       <h3>Pacientes</h3>
       <p>Altas, autorizaciones y fichas personales.</p>
@@ -1127,8 +1156,8 @@
 
     <a href="ayuda-prepagas.html" class="tutorial-main-card">
       <i class="fas fa-building"></i>
-      <h3>Prepagas</h3>
-      <p>Configurá las prepagas con las que trabajás.</p>
+      <h3 data-neutro="Seguros de salud">Prepagas</h3>
+      <p data-neutro="Configura los seguros con los que trabajas.">Configurá las prepagas con las que trabajás.</p>
     </a>
 
   </div>
@@ -1138,20 +1167,20 @@
 <section class="pricing" id="pricing">
   <p class="section-label">Planes</p>
   <h2 class="section-title">Simple y transparente</h2>
-  <p class="section-subtitle" style="margin: 0 auto 0;">Sin costos ocultos. Sin compromisos. Sin tarjeta para probarla.</p>
+  <p class="section-subtitle" style="margin: 0 auto 0;" data-neutro="Sin compromisos. Sin tarjeta para probarla.">Sin costos ocultos. Sin compromisos. Sin tarjeta para probarla.</p>
 
   <div class="pricing-card">
-    <span class="pricing-badge">30 DÍAS GRATIS SIN TARJETA</span>
-    <p class="pricing-free">DESPUÉS</p>
-    <p class="pricing-price">$24.900<span> / mes</span></p>
+    <span class="pricing-badge" data-neutro="PRUEBA COMPLETA">30 DÍAS GRATIS SIN TARJETA</span>
+    <p class="pricing-free" data-solo-ar>DESPUÉS</p>
+    <p class="pricing-price" data-neutro="30 días gratis<span>Sin tarjeta. Después decides si te suscribes.</span>">$24.900<span> / mes</span></p>
     <hr class="pricing-divider">
     <div class="pricing-feature"><i class="fas fa-check"></i> Pacientes ilimitados</div>
     <div class="pricing-feature"><i class="fas fa-check"></i> Agenda con recurrencias</div>
     <div class="pricing-feature"><i class="fas fa-check"></i> Control financiero completo</div>
-    <div class="pricing-feature"><i class="fas fa-check"></i> Gestión de prepagas</div>
+    <div class="pricing-feature"><i class="fas fa-check"></i> <span data-neutro="Gestión de seguros de salud">Gestión de prepagas</span></div>
     <div class="pricing-feature"><i class="fas fa-check"></i> Monitor de autorizaciones</div>
     <div class="pricing-feature"><i class="fas fa-check"></i> Historia clínica</div>
-    <div class="pricing-feature"><i class="fas fa-check"></i> Factura C de ARCA</div>
+    <div class="pricing-feature"><i class="fas fa-check"></i> <span data-neutro="Avisos antes de cada cita">Factura C de ARCA</span></div>
     <div class="pricing-feature"><i class="fas fa-check"></i> Constancias y consentimientos en PDF</div>
     <div class="pricing-feature"><i class="fas fa-check"></i> Conexión cifrada TLS/HTTPS</div>
     <div class="pricing-feature"><i class="fas fa-check"></i> Acceso desde celular y web</div>
@@ -1163,8 +1192,8 @@
 <section class="help">
   <div class="help-inner">
     <p class="section-label">Recursos</p>
-    <h2 class="section-title">Todo lo que necesitás para arrancar</h2>
-    <p class="section-subtitle">No necesitás saber de tecnología. Te acompañamos en cada paso.</p>
+    <h2 class="section-title" data-neutro="Todo lo que necesitas para empezar">Todo lo que necesitás para arrancar</h2>
+    <p class="section-subtitle" data-neutro="No necesitas saber de tecnología. Te acompañamos en cada paso.">No necesitás saber de tecnología. Te acompañamos en cada paso.</p>
 
     <div class="help-grid">
       <div class="help-card">
@@ -1185,14 +1214,14 @@
         <div class="help-icon"><i class="fas fa-mobile-alt"></i></div>
         <div>
           <h4>Tour guiado en la app</h4>
-          <p>Al ingresar por primera vez, la app te guía paso a paso por las funciones principales para que arranques solo.</p>
+          <p data-neutro="Al ingresar por primera vez, la app te guía paso a paso por las funciones principales para que empieces sin ayuda.">Al ingresar por primera vez, la app te guía paso a paso por las funciones principales para que arranques solo.</p>
         </div>
       </div>
       <div class="help-card">
         <div class="help-icon"><i class="fab fa-whatsapp"></i></div>
         <div>
           <h4>Te ayudamos por WhatsApp</h4>
-          <p>Si preferís, hacemos la carga inicial por vos: tus pacientes, prepagas y turnos. <a href="https://wa.me/5491151190062" target="_blank" rel="noopener" style="color:#a29bfe; font-weight:700;">Escribinos</a></p>
+          <p><span data-neutro="Si prefieres, hacemos la carga inicial por ti: tus pacientes, seguros y citas.">Si preferís, hacemos la carga inicial por vos: tus pacientes, prepagas y turnos.</span> <a href="https://wa.me/5491151190062" target="_blank" rel="noopener" style="color:#a29bfe; font-weight:700;" data-neutro="Escríbenos">Escribinos</a></p>
         </div>
       </div>
     </div>
@@ -1203,7 +1232,7 @@
 <section class="cta" id="cta">
   <div class="cta-box">
     <div>
-      <h2>Descargá Gestión PSI y empezá hoy</h2>
+      <h2 data-neutro="Descarga Gestión PSI y empieza hoy">Descargá Gestión PSI y empezá hoy</h2>
       <p>30 días gratis, sin tarjeta. Disponible para Android, iPhone y plataformas Web.</p>
     </div>
     <div class="cta-buttons">
@@ -1223,7 +1252,7 @@
         </span>
       </a>
       <!-- 3. App Store -->
-      <a href="https://apps.apple.com/ar/app/id6840523110" target="_blank" rel="noopener" class="cta-badge" style="display:flex; align-items:center; justify-content:center; width:340px; height:87px; box-sizing:border-box; margin-top:10px;">
+      <a href="https://apps.apple.com/ar/app/id6840523110" data-neutro-href="https://apps.apple.com/app/id6840523110" target="_blank" rel="noopener" class="cta-badge" style="display:flex; align-items:center; justify-content:center; width:340px; height:87px; box-sizing:border-box; margin-top:10px;">
         <img src="https://developer.apple.com/app-store/marketing/guidelines/images/badge-download-on-the-app-store.svg" 
              alt="Descargar en el App Store" style="height:87px; object-fit:contain;">
       </a>
@@ -1234,15 +1263,15 @@
 <section class="ig" id="instagram">
   <div class="ig-box">
     <a class="ig-reel" href="https://www.instagram.com/p/DhUCc4gu5gR/" target="_blank" rel="noopener" aria-label="Ver el video en Instagram">
-      <img src="https://sintomasoftware.com.ar/assets/imagenes/reel-recorrido.jpg" alt="Video: todo tu consultorio en una sola app" width="540" height="960" loading="lazy" decoding="async">
+      <img src="https://sintomasoftware.com.ar/assets/imagenes/reel-recorrido.jpg" data-neutro-src="https://sintomasoftware.com.ar/assets/imagenes/reel-recorrido-lat.jpg" alt="Video: todo tu consultorio en una sola app" width="540" height="960" loading="lazy" decoding="async">
       <span><i class="fas fa-play"></i></span>
     </a>
     <div>
       <p class="section-label">Instagram</p>
-      <h2>Mirá el recorrido en 30 segundos</h2>
-      <p class="ig-text">De la agenda al resumen del mes, así se conecta todo tu consultorio. Seguinos para ver novedades y videos cortos de la app.</p>
+      <h2 data-neutro="Mira el recorrido en 30 segundos">Mirá el recorrido en 30 segundos</h2>
+      <p class="ig-text" data-neutro="De la agenda al resumen del mes, así se conecta todo tu consultorio. Síguenos para ver novedades y videos cortos de la app.">De la agenda al resumen del mes, así se conecta todo tu consultorio. Seguinos para ver novedades y videos cortos de la app.</p>
       <div class="btn-group">
-        <a href="https://www.instagram.com/sintomasoftware/" target="_blank" rel="noopener" class="btn-primary"><i class="fab fa-instagram"></i> Seguinos en Instagram</a>
+        <a href="https://www.instagram.com/sintomasoftware/" target="_blank" rel="noopener" class="btn-primary"><i class="fab fa-instagram"></i> <span data-neutro="Síguenos en Instagram">Seguinos en Instagram</span></a>
       </div>
     </div>
   </div>
@@ -1256,10 +1285,24 @@
   </div>
   <p>© 2026 Gestión PSI · Sintoma Software</p>
   <div style="display:flex; align-items:center; gap:24px; flex-wrap:wrap;">
-    <a href="https://www.instagram.com/sintomasoftware/" target="_blank" rel="noopener" style="opacity:1; display:inline-flex; align-items:center; gap:8px; font-size:0.9rem; font-weight:700;"><i class="fab fa-instagram" style="font-size:1.4rem;"></i>Seguinos en Instagram</a>
+    <a href="https://www.instagram.com/sintomasoftware/" target="_blank" rel="noopener" style="opacity:1; display:inline-flex; align-items:center; gap:8px; font-size:0.9rem; font-weight:700;"><i class="fab fa-instagram" style="font-size:1.4rem;"></i><span data-neutro="Síguenos en Instagram">Seguinos en Instagram</span></a>
     <a href="/privacy.html">Política de privacidad</a>
   </div>
 </footer>
 
+<script>
+(function () {
+  var h = document.documentElement;
+  if (!/fuera-ar/.test(h.className)) return;
+  try {
+    var cada = function (a, f) { Array.prototype.forEach.call(document.querySelectorAll('[' + a + ']'), function (e) { f(e, e.getAttribute(a)); }); };
+    cada('data-neutro', function (e, v) { e.innerHTML = v; });
+    cada('data-neutro-src', function (e, v) { e.src = v; });
+    cada('data-neutro-alt', function (e, v) { e.alt = v; });
+    cada('data-neutro-href', function (e, v) { e.href = v; });
+    cada('data-neutro-clase', function (e, v) { e.className = v; });
+  } finally { h.className = h.className.replace(' preparando', ''); }
+})();
+</script>
 </body>
 </html>

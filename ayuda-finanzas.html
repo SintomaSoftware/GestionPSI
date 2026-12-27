@@ -118,6 +118,31 @@
             .video-info-top { min-height: auto; } /* Sin altura mínima en celular */
         }
     </style>
+<!-- PAÍS: Argentina ve la página de siempre; fuera de Argentina se aplican los textos neutros (data-neutro) y se oculta lo argentino (data-solo-ar).
+     Se decide por la zona horaria del dispositivo. Los buscadores ven siempre la versión argentina. Para probar: ?pais=mx o ?pais=ar -->
+<script>
+(function () {
+  var fuera = false;
+  try {
+    var q = (/[?&]pais=([a-z]{2})/i.exec(location.search) || [])[1];
+    if (q) fuera = q.toLowerCase() !== 'ar';
+    else {
+      var z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      var bot = /bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|inspection/i.test(navigator.userAgent);
+      var ar = /^America\/(Argentina\/|Buenos_Aires$|Catamarca$|Cordoba$|Jujuy$|Mendoza$|Rosario$)/.test(z);
+      fuera = !bot && !ar && /^(America|Europe|Pacific|Atlantic|Asia|Africa|Australia|Indian|Antarctica|Arctic)\//.test(z);
+    }
+  } catch (e) {}
+  if (fuera) document.documentElement.className += ' fuera-ar preparando';
+})();
+</script>
+<style>
+  .fuera-ar [data-solo-ar] { display: none !important; }
+  [data-pendiente] { display: none !important; } /* tutoriales sin video cargado: quitar data-pendiente cuando exista */
+  html:not(.fuera-ar) [data-solo-fuera] { display: none !important; }
+  .preparando body { visibility: hidden; }
+  .finanzas-grid { grid-template-columns: minmax(0, 340px); justify-content: center; }
+</style>
 </head>
 <body>
 
@@ -130,7 +155,7 @@
     <main class="tutorial-container">
         <header class="section-header">
             <h1>Gestión <span>Financiera</span></h1>
-            <p>Monitoreá la economía de tu consultorio de manera eficiente.</p>
+            <p data-neutro="Controla la economía de tu consultorio de manera eficiente.">Monitoreá la economía de tu consultorio de manera eficiente.</p>
         </header>
 
         <section class="finanzas-grid">
@@ -152,7 +177,7 @@
                 </div>
             </div>
 
-            <div class="video-column">
+            <div class="video-column" data-pendiente>
                 <div class="video-info-top">
                     <span class="video-caption"><i class="fas fa-file-invoice-dollar"></i> Reporte Diario</span>
                     <p class="video-description">
@@ -169,7 +194,7 @@
                 </div>
             </div>
 
-            <div class="video-column">
+            <div class="video-column" data-pendiente>
                 <div class="video-info-top">
                     <span class="video-caption"><i class="fas fa-receipt"></i> Reporte Semanal</span>
                     <p class="video-description">
@@ -186,7 +211,7 @@
                 </div>
             </div>
 
-            <div class="video-column">
+            <div class="video-column" data-pendiente>
                 <div class="video-info-top">
                     <span class="video-caption"><i class="fas fa-chart-line"></i> Reporte Mensual</span>
                     <p class="video-description">
@@ -210,5 +235,17 @@
         <p>© 2026 Gestión PSI · Sintoma Software</p>
     </footer>
 
+<script>
+(function () {
+  var h = document.documentElement;
+  if (!/fuera-ar/.test(h.className)) return;
+  try {
+    var cada = function (a, f) { Array.prototype.forEach.call(document.querySelectorAll('[' + a + ']'), function (e) { f(e, e.getAttribute(a)); }); };
+    cada('data-neutro', function (e, v) { e.innerHTML = v; });
+    cada('data-neutro-ph', function (e, v) { e.placeholder = v; });
+    cada('data-neutro-href', function (e, v) { e.href = v; });
+  } finally { h.className = h.className.replace(' preparando', ''); }
+})();
+</script>
 </body>
 </html>
