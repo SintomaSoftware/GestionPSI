@@ -47,7 +47,7 @@
             localStorage.removeItem('usuario_gestion_psi');
             localStorage.removeItem('token_gestion_psi');
             localStorage.removeItem('psi_onboarding_status');
-            window.history.replaceState({}, document.title, '/');
+            window.history.replaceState({}, document.title, '/DEV.html');
         }
 
         const email = params.get('e');
@@ -59,7 +59,7 @@
             localStorage.setItem("token_gestion_psi", decodeURIComponent(token));
             localStorage.setItem("psi_onboarding_status", decodeURIComponent(walkthrough || 'ACTIVO'));
             // Limpiar URL
-            window.history.replaceState({}, document.title, "/");
+            window.history.replaceState({}, document.title, "/DEV.html");
         }
         // Construir URL del iframe con sesión si existe
         const sesionEmail = localStorage.getItem("usuario_gestion_psi");
