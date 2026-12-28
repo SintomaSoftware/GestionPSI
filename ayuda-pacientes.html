@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ayuda Prepagas - Gestión PSI</title>
+    <title>Ayuda Pacientes - Gestión PSI</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -43,53 +43,51 @@
         .section-header h1 { font-size: 2.5rem; color: white; }
         .section-header h1 span { color: #a29bfe; }
 
-        /* GRILLA PRINCIPAL CENTRADA */
-        .prepagas-grid {
+        /* GRILLA PRINCIPAL REORDENADA */
+        .tutorial-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 40px;
+            /* Invertimos: Video (1) | Contenido (1.5) */
+            grid-template-columns: 1fr 1.5fr; 
+            gap: 50px;
             align-items: start;
             max-width: 1100px;
             margin: 0 auto;
         }
 
-        /* COLUMNA: Mantiene el ancho estricto de 320px como la original */
-        .video-column {
+        /* COLUMNA DERECHA: TEXTO + IMAGEN */
+        .content-column {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 30px; /* Espacio entre el texto y la imagen */
+        }
+
+        .photo-space {
             width: 100%;
-            max-width: 320px; /* UNIFICADO CON LAS ANTERIORES */
-            margin: 0 auto;  /* Centra la columna dentro de su espacio de la grilla */
+            border-radius: 30px;
+            overflow: hidden;
+            border: 2px solid rgba(162,155,254,0.2);
+            background: #111;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
 
-        /* TEXTO DESCRIPTIVO ARRIBA */
-        .video-info-top {
-            text-align: left;
-            min-height: 90px;
-        }
-        
-        .video-caption { color: #a29bfe; font-weight: 600; margin-bottom: 6px; display: block; font-size: 1rem; }
-        .video-description { font-size: 0.85rem; color: #b2bec3; line-height: 1.5; }
+        .photo-space img { width: 100%; height: auto; display: block; }
 
-        /* MARCO VERTICAL (EL "CELULAR" NEÓN EXACTO) */
+        .video-wrapper {
+            width: 100%;
+            max-width: 350px; /* Un poco más grande para el lado izquierdo */
+            margin: 0;
+        }
+
         .video-frame {
             position: relative;
             width: 100%;
-            padding-bottom: 177.77%; /* Proporción 9:16 exacta */
+            padding-bottom: 177.77%;
             height: 0;
             background: #000;
-            border-radius: 35px; /* Radio original */
+            border-radius: 35px;
             border: 2px solid rgba(162,155,254,0.4);
             box-shadow: 0 0 25px rgba(162,155,254,0.2);
             overflow: hidden;
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-        }
-
-        .video-frame:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 0 25px rgba(162,155,254,0.3);
-            border-color: rgba(162,155,254,0.6);
         }
 
         .video-frame iframe {
@@ -99,21 +97,21 @@
             border: none;
         }
 
+        .video-info { text-align: left; }
+        .video-caption { color: #a29bfe; font-weight: 600; margin-bottom: 12px; display: block; font-size: 1.1rem; }
+        .video-description { font-size: 1rem; color: #b2bec3; line-height: 1.6; }
+
         footer {
             text-align: center; padding: 40px;
             border-top: 1px solid rgba(255,255,255,0.06);
-            margin-top: 80px;
+            margin-top: 60px;
         }
         footer p { font-size: 0.8rem; color: #636e72; }
 
-        /* RESPONSIVE */
-        @media (max-width: 950px) {
-            .prepagas-grid { grid-template-columns: repeat(2, 1fr); gap: 30px; }
-        }
-        
-        @media (max-width: 650px) {
-            .prepagas-grid { grid-template-columns: 1fr; }
-            .video-info-top { min-height: auto; }
+        @media (max-width: 900px) {
+            .tutorial-grid { grid-template-columns: 1fr; gap: 40px; }
+            .video-wrapper { max-width: 320px; margin: 0 auto; }
+            .content-column { order: -1; } /* El texto sale primero en móvil */
         }
     </style>
 <!-- PAÍS: Argentina ve la página de siempre; fuera de Argentina se aplican los textos neutros (data-neutro) y se oculta lo argentino (data-solo-ar).
@@ -136,10 +134,8 @@
 </script>
 <style>
   .fuera-ar [data-solo-ar] { display: none !important; }
-  [data-pendiente] { display: none !important; } /* tutoriales sin video cargado: quitar data-pendiente cuando exista */
   html:not(.fuera-ar) [data-solo-fuera] { display: none !important; }
   .preparando body { visibility: hidden; }
-  .prepagas-grid { grid-template-columns: minmax(0, 340px); justify-content: center; }
 </style>
 </head>
 <body>
@@ -153,56 +149,35 @@
     <main class="tutorial-container">
         <header class="section-header">
             <h1>Gestión de <span>Pacientes</span></h1>
-            <p data-neutro="Gestiona autorizaciones y pagos sin complicaciones.">Gestioná autorizaciones y liquidaciones sin complicaciones.</p>
+            <p data-neutro="Aprende a agregar a tus pacientes y a tener su ficha al día.">Aprendé a cargar a tus pacientes y a tener su ficha al día.</p>
         </header>
 
-        <section class="prepagas-grid">
+        <section class="tutorial-grid">
             
-            <div class="video-column" data-pendiente>
-                <div class="video-info-top">
-                    <span class="video-caption"><i class="fas fa-plus-circle"></i> Nueva / Ajustes</span>
-                    <p class="video-description">
-                        Configuración inicial de prestadoras, planes y valores de copagos o sesiones.
-                    </p>
-                </div>
+            <div class="video-wrapper">
                 <div class="video-frame">
                     <iframe 
-                        src="https://www.youtube.com/embed/TU_ID_VIDEO_1?rel=0&modestbranding=1" 
-                        title="Nueva y Ajustes Prepagas" 
+                        src="https://www.youtube.com/embed/xfDNceTP8to?rel=0&modestbranding=1" data-neutro-src="https://www.youtube.com/embed/bTmWRZHI6w8?rel=0&modestbranding=1" 
+                        title="Alta de paciente" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                         allowfullscreen>
                     </iframe>
                 </div>
             </div>
 
-            <div class="video-column" data-pendiente>
-                <div class="video-info-top">
-                    <span class="video-caption"><i class="fas fa-search-dollar"></i> Monitor Autorizaciones</span>
-                    <p class="video-description">
-                        Seguimiento en tiempo real de las órdenes cargadas y su estado de aprobación.
+            <div class="content-column">
+                <div class="video-info">
+                    <span class="video-caption"><i class="fas fa-user-plus"></i> Alta de paciente</span>
+                    <p class="video-description" data-neutro="Cómo agregar un paciente nuevo: sus datos, el seguro, los honorarios y las sesiones autorizadas. Y qué hacer si vuelve un paciente que habías dado de baja.">
+                        Cómo cargar un paciente nuevo: sus datos, la prepaga, los honorarios y las sesiones autorizadas. Y qué hacer si vuelve un paciente que habías dado de baja.
                     </p>
                 </div>
-                <div class="video-frame">
-                    <iframe 
-                        src="https://www.youtube.com/embed/TU_ID_VIDEO_2?rel=0&modestbranding=1" 
-                        title="Monitor Autorizaciones" 
-                        allowfullscreen>
-                    </iframe>
-                </div>
-            </div>
 
-            <div class="video-column" data-pendiente>
-                <div class="video-info-top">
-                    <span class="video-caption"><i class="fas fa-file-invoice"></i> Carga pre-liquidación</span>
-                    <p class="video-description">
-                        Preparación del reporte de facturación para presentar a las entidades correspondientes.
-                    </p>
-                </div>
-                <div class="video-frame">
-                    <iframe 
-                        src="https://www.youtube.com/embed/TU_ID_VIDEO_3?rel=0&modestbranding=1" 
-                        title="Carga pre-liquidación" 
-                        allowfullscreen>
-                    </iframe>
+                <div class="photo-space">
+                    <picture>
+                        <source media="(max-width: 700px)" srcset="https://sintomasoftware.com.ar/assets/imagenes/alta-paciente-celular.webp" data-neutro-srcset="https://sintomasoftware.com.ar/assets/imagenes/alta-paciente-celular-lat.webp">
+                        <img src="https://sintomasoftware.com.ar/assets/imagenes/alta-paciente.webp" data-neutro-src="https://sintomasoftware.com.ar/assets/imagenes/alta-paciente-lat.webp" alt="La pantalla de Alta de paciente de Gestión PSI, con una explicación breve de cada campo">
+                    </picture>
                 </div>
             </div>
 
@@ -222,6 +197,8 @@
     cada('data-neutro', function (e, v) { e.innerHTML = v; });
     cada('data-neutro-ph', function (e, v) { e.placeholder = v; });
     cada('data-neutro-href', function (e, v) { e.href = v; });
+    cada('data-neutro-srcset', function (e, v) { e.srcset = v; });
+    cada('data-neutro-src', function (e, v) { e.src = v; });
   } finally { h.className = h.className.replace(' preparando', ''); }
 })();
 </script>
