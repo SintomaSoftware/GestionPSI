@@ -157,7 +157,7 @@
             <div class="video-wrapper">
                 <div class="video-frame">
                     <iframe 
-                        src="https://www.youtube.com/embed/96kSTBC1fqg?rel=0&modestbranding=1" 
+                        src="https://www.youtube.com/embed/UZmtX78q6s4?rel=0&modestbranding=1" data-neutro-src="https://www.youtube.com/embed/VfgBQ898djI?rel=0&modestbranding=1" 
                         title="Tutorial Gestión PSI" 
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                         allowfullscreen>
@@ -194,6 +194,7 @@
     cada('data-neutro', function (e, v) { e.innerHTML = v; });
     cada('data-neutro-ph', function (e, v) { e.placeholder = v; });
     cada('data-neutro-href', function (e, v) { e.href = v; });
+    cada('data-neutro-src', function (e, v) { e.src = v; });
   } finally { h.className = h.className.replace(' preparando', ''); }
 })();
 </script>
