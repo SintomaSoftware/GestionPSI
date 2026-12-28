@@ -174,7 +174,10 @@
                 </div>
 
                 <div class="photo-space">
-                    <img src="https://sintomasoftware.com.ar/assets/cargarsesion.png" alt="Instructivo vista de la App">
+                    <picture>
+                        <source media="(max-width: 700px)" srcset="https://sintomasoftware.com.ar/assets/imagenes/primeros-pasos-celular.webp" data-neutro-srcset="https://sintomasoftware.com.ar/assets/imagenes/primeros-pasos-celular-lat.webp">
+                        <img src="https://sintomasoftware.com.ar/assets/imagenes/primeros-pasos.webp" data-neutro-src="https://sintomasoftware.com.ar/assets/imagenes/primeros-pasos-lat.webp" alt="La pantalla principal de Gestión PSI, con una explicación breve de cada parte">
+                    </picture>
                 </div>
             </div>
 
@@ -194,6 +197,7 @@
     cada('data-neutro', function (e, v) { e.innerHTML = v; });
     cada('data-neutro-ph', function (e, v) { e.placeholder = v; });
     cada('data-neutro-href', function (e, v) { e.href = v; });
+    cada('data-neutro-srcset', function (e, v) { e.srcset = v; });
     cada('data-neutro-src', function (e, v) { e.src = v; });
   } finally { h.className = h.className.replace(' preparando', ''); }
 })();
