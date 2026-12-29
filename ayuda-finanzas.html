@@ -34,7 +34,7 @@
         }
 
         .tutorial-container {
-            max-width: 1400px; /* Ampliado un poco para que entren cómodas las 4 columnas */
+            max-width: 1200px;
             margin: 60px auto 60px;
             padding: 0 20px;
         }
@@ -43,54 +43,51 @@
         .section-header h1 { font-size: 2.5rem; color: white; }
         .section-header h1 span { color: #a29bfe; }
 
-        /* GRILLA DE 4 COLUMNAS INVISIBLES */
-        .finanzas-grid {
+        /* GRILLA PRINCIPAL REORDENADA */
+        .tutorial-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr); /* 4 columnas de igual tamaño */
-            gap: 30px; /* Espaciado equilibrado entre columnas */
+            /* Invertimos: Video (1) | Contenido (1.5) */
+            grid-template-columns: 1fr 1.5fr; 
+            gap: 50px;
             align-items: start;
-            max-width: 1300px;
+            max-width: 1100px;
             margin: 0 auto;
         }
 
-        /* CONTENEDOR INDIVIDUAL DE CADA VIDEO */
-        .video-column {
-        display: flex;
-        flex-direction: column;
-        gap: 15px;
-        width: 100%;
-        max-width: 320px; /* <--- ESTA ES LA LÍNEA QUE AGREGAMOS */
-        margin: 0 auto;   /* <--- Y ESTA PARA QUE CADA COLUMNA SE CENTRE */
-    }
-
-        /* TEXTO DESCRIPTIVO ARRIBA */
-        .video-info-top {
-            text-align: left;
-            min-height: 85px; /* Altura mínima para que los videos queden alineados simétricamente si un texto es más largo */
+        /* COLUMNA DERECHA: TEXTO + IMAGEN */
+        .content-column {
+            display: flex;
+            flex-direction: column;
+            gap: 30px; /* Espacio entre el texto y la imagen */
         }
-        
-        .video-caption { color: #a29bfe; font-weight: 600; margin-bottom: 6px; display: block; font-size: 1rem; }
-        .video-description { font-size: 0.85rem; color: #b2bec3; line-height: 1.5; }
 
-        /* MARCO EN FORMATO VERTICAL */
+        .photo-space {
+            width: 100%;
+            border-radius: 30px;
+            overflow: hidden;
+            border: 2px solid rgba(162,155,254,0.2);
+            background: #111;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .photo-space img { width: 100%; height: auto; display: block; }
+
+        .video-wrapper {
+            width: 100%;
+            max-width: 350px; /* Un poco más grande para el lado izquierdo */
+            margin: 0;
+        }
+
         .video-frame {
             position: relative;
             width: 100%;
-            padding-bottom: 177.77%; /* Proporción 9:16 exacta */
+            padding-bottom: 177.77%;
             height: 0;
             background: #000;
-            border-radius: 25px; /* Ajustado levemente para columnas más estilizadas */
+            border-radius: 35px;
             border: 2px solid rgba(162,155,254,0.4);
-            box-shadow: 0 0 20px rgba(162,155,254,0.15);
+            box-shadow: 0 0 25px rgba(162,155,254,0.2);
             overflow: hidden;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        /* Efecto sutil al pasar el mouse por el video */
-        .video-frame:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 0 25px rgba(162,155,254,0.3);
-            border-color: rgba(162,155,254,0.6);
         }
 
         .video-frame iframe {
@@ -100,22 +97,21 @@
             border: none;
         }
 
+        .video-info { text-align: left; }
+        .video-caption { color: #a29bfe; font-weight: 600; margin-bottom: 12px; display: block; font-size: 1.1rem; }
+        .video-description { font-size: 1rem; color: #b2bec3; line-height: 1.6; }
+
         footer {
             text-align: center; padding: 40px;
             border-top: 1px solid rgba(255,255,255,0.06);
-            margin-top: 80px;
+            margin-top: 60px;
         }
         footer p { font-size: 0.8rem; color: #636e72; }
 
-        /* RESPONSIVE: ADAPTACIÓN SEGÚN PANTALLAS */
-        @media (max-width: 1100px) {
-            .finanzas-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; } /* Se divide en 2x2 en pantallas medianas */
-        }
-        
-        @media (max-width: 650px) {
-            .finanzas-grid { grid-template-columns: 1fr; gap: 40px; } /* Todo en vertical en celulares */
-            .video-column { max-width: 320px; margin: 0 auto; }
-            .video-info-top { min-height: auto; } /* Sin altura mínima en celular */
+        @media (max-width: 900px) {
+            .tutorial-grid { grid-template-columns: 1fr; gap: 40px; }
+            .video-wrapper { max-width: 320px; margin: 0 auto; }
+            .content-column { order: -1; } /* El texto sale primero en móvil */
         }
     </style>
 <!-- PAÍS: Argentina ve la página de siempre; fuera de Argentina se aplican los textos neutros (data-neutro) y se oculta lo argentino (data-solo-ar).
@@ -138,10 +134,8 @@
 </script>
 <style>
   .fuera-ar [data-solo-ar] { display: none !important; }
-  [data-pendiente] { display: none !important; } /* tutoriales sin video cargado: quitar data-pendiente cuando exista */
   html:not(.fuera-ar) [data-solo-fuera] { display: none !important; }
   .preparando body { visibility: hidden; }
-  .finanzas-grid { grid-template-columns: minmax(0, 340px); justify-content: center; }
 </style>
 </head>
 <body>
@@ -155,76 +149,35 @@
     <main class="tutorial-container">
         <header class="section-header">
             <h1>Gestión <span>Financiera</span></h1>
-            <p data-neutro="Controla la economía de tu consultorio de manera eficiente.">Monitoreá la economía de tu consultorio de manera eficiente.</p>
+            <p data-neutro="Mira quién te debe y registra cada cobro.">Mirá quién te debe y registrá cada cobro.</p>
         </header>
 
-        <section class="finanzas-grid">
+        <section class="tutorial-grid">
             
-            <div class="video-column">
-                <div class="video-info-top">
-                    <span class="video-caption"><i class="fas fa-wallet"></i> Tutorial Deudores</span>
-                    <p class="video-description">
-                        Te enseñamos a darle seguimiento a las deudas pendientes y registrar su cobro.
-                    </p>
-                </div>
+            <div class="video-wrapper">
                 <div class="video-frame">
                     <iframe 
-                        src="https://www.youtube.com/embed/enB9P4u81DA?rel=0&modestbranding=1" 
-                        title="Tutorial Deudores" 
+                        src="https://www.youtube.com/embed/2eoWrkMXeQU?rel=0&modestbranding=1" data-neutro-src="https://www.youtube.com/embed/DJHrOZraLmk?rel=0&modestbranding=1" 
+                        title="Deudores" 
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                         allowfullscreen>
                     </iframe>
                 </div>
             </div>
 
-            <div class="video-column" data-pendiente>
-                <div class="video-info-top">
-                    <span class="video-caption"><i class="fas fa-file-invoice-dollar"></i> Reporte Diario</span>
-                    <p class="video-description">
-                        Cómo registrar correctamente los ingresos de sesiones particulares y obras sociales.
+            <div class="content-column">
+                <div class="video-info">
+                    <span class="video-caption"><i class="fas fa-hand-holding-usd"></i> Deudores</span>
+                    <p class="video-description" data-neutro="Cómo ver quién te debe y cuánto, registrar el cobro cuando te pagan y enviar un recordatorio por WhatsApp con el mensaje ya escrito.">
+                        Cómo ver quién te debe y cuánto, registrar el cobro cuando te pagan y mandar un recordatorio por WhatsApp con el mensaje ya escrito.
                     </p>
                 </div>
-                <div class="video-frame">
-                    <iframe 
-                        src="https://www.youtube.com/embed/TU_ID_VIDEO_2?rel=0&modestbranding=1" 
-                        title="Tutorial Finanzas 2" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowfullscreen>
-                    </iframe>
-                </div>
-            </div>
 
-            <div class="video-column" data-pendiente>
-                <div class="video-info-top">
-                    <span class="video-caption"><i class="fas fa-receipt"></i> Reporte Semanal</span>
-                    <p class="video-description">
-                        Registrá tus costos fijos y variables del consultorio para calcular tu ganancia neta.
-                    </p>
-                </div>
-                <div class="video-frame">
-                    <iframe 
-                        src="https://www.youtube.com/embed/TU_ID_VIDEO_3?rel=0&modestbranding=1" 
-                        title="Tutorial Finanzas 3" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowfullscreen>
-                    </iframe>
-                </div>
-            </div>
-
-            <div class="video-column" data-pendiente>
-                <div class="video-info-top">
-                    <span class="video-caption"><i class="fas fa-chart-line"></i> Reporte Mensual</span>
-                    <p class="video-description">
-                        Exportación de datos de facturación y análisis de rendimiento mensual del negocio.
-                    </p>
-                </div>
-                <div class="video-frame">
-                    <iframe 
-                        src="https://www.youtube.com/embed/TU_ID_VIDEO_4?rel=0&modestbranding=1" 
-                        title="Tutorial Finanzas 4" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowfullscreen>
-                    </iframe>
+                <div class="photo-space">
+                    <picture>
+                        <source media="(max-width: 700px)" srcset="https://sintomasoftware.com.ar/assets/imagenes/deudores-celular.webp" data-neutro-srcset="https://sintomasoftware.com.ar/assets/imagenes/deudores-celular-lat.webp">
+                        <img src="https://sintomasoftware.com.ar/assets/imagenes/deudores.webp" data-neutro-src="https://sintomasoftware.com.ar/assets/imagenes/deudores-lat.webp" alt="La pantalla Deudores de Gestión PSI, con una explicación breve de cada parte">
+                    </picture>
                 </div>
             </div>
 
@@ -244,6 +197,8 @@
     cada('data-neutro', function (e, v) { e.innerHTML = v; });
     cada('data-neutro-ph', function (e, v) { e.placeholder = v; });
     cada('data-neutro-href', function (e, v) { e.href = v; });
+    cada('data-neutro-srcset', function (e, v) { e.srcset = v; });
+    cada('data-neutro-src', function (e, v) { e.src = v; });
   } finally { h.className = h.className.replace(' preparando', ''); }
 })();
 </script>
