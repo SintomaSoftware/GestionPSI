@@ -157,8 +157,8 @@
             <div class="video-wrapper">
                 <div class="video-frame">
                     <iframe 
-                        src="https://www.youtube.com/embed/YMPRHqLoYJs?rel=0&modestbranding=1" 
-                        title="Tutorial Gestión PSI" 
+                        src="https://www.youtube.com/embed/9Che3m-x8Pk?rel=0&modestbranding=1" data-neutro-src="https://www.youtube.com/embed/qDBZNrakPCc?rel=0&modestbranding=1" 
+                        title="Cargar Sesión" 
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                         allowfullscreen>
                     </iframe>
@@ -167,14 +167,17 @@
 
             <div class="content-column">
                 <div class="video-info">
-                    <span class="video-caption"><i class="fab fa-youtube"></i> Video Tutorial</span>
-                    <p class="video-description">
-                        En este video te explicamos cómo completar esta sección para mantener tu consultorio organizado y tus finanzas al día.
+                    <span class="video-caption"><i class="fas fa-plus-circle"></i> Cargar Sesión</span>
+                    <p class="video-description" data-neutro="Cómo ingresar cada sesión: el paciente, los honorarios, lo que quedó debiendo y tus notas. Y cómo corregirla o borrarla después.">
+                        Cómo cargar cada sesión: el paciente, los honorarios, lo que quedó debiendo y tus notas. Y cómo corregirla o borrarla después.
                     </p>
                 </div>
 
                 <div class="photo-space">
-                    <img src="https://sintomasoftware.com.ar/assets/cargarsesion.png" alt="Instructivo vista de la App">
+                    <picture>
+                        <source media="(max-width: 700px)" srcset="https://sintomasoftware.com.ar/assets/imagenes/carga-sesion-celular.webp" data-neutro-srcset="https://sintomasoftware.com.ar/assets/imagenes/carga-sesion-celular-lat.webp">
+                        <img src="https://sintomasoftware.com.ar/assets/imagenes/carga-sesion.webp" data-neutro-src="https://sintomasoftware.com.ar/assets/imagenes/carga-sesion-lat.webp" alt="La pantalla Carga de Sesión de Gestión PSI, con una explicación breve de cada campo">
+                    </picture>
                 </div>
             </div>
 
@@ -194,6 +197,8 @@
     cada('data-neutro', function (e, v) { e.innerHTML = v; });
     cada('data-neutro-ph', function (e, v) { e.placeholder = v; });
     cada('data-neutro-href', function (e, v) { e.href = v; });
+    cada('data-neutro-srcset', function (e, v) { e.srcset = v; });
+    cada('data-neutro-src', function (e, v) { e.src = v; });
   } finally { h.className = h.className.replace(' preparando', ''); }
 })();
 </script>

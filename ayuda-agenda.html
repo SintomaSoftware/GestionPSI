@@ -157,8 +157,8 @@
             <div class="video-wrapper">
                 <div class="video-frame">
                     <iframe 
-                        src="https://www.youtube.com/embed/en2H8A1rF50?rel=0&modestbranding=1" 
-                        title="Tutorial Gestión PSI" 
+                        src="https://www.youtube.com/embed/dIwDwbZAIb4?rel=0&modestbranding=1" data-neutro-src="https://www.youtube.com/embed/YmycHzk5has?rel=0&modestbranding=1" 
+                        title="Agenda" 
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                         allowfullscreen>
                     </iframe>
@@ -167,14 +167,17 @@
 
             <div class="content-column">
                 <div class="video-info">
-                    <span class="video-caption"><i class="fab fa-youtube"></i> Video Tutorial</span>
-                    <p class="video-description">
-                        En este video te explicamos todo lo necesario para tener tu agenda organizada.
+                    <span class="video-caption"><i class="fas fa-calendar-alt"></i> Agenda</span>
+                    <p class="video-description" data-neutro="Cómo ver tus citas por día y por semana, agendar, bloquear un horario, cambiar o cancelar una cita y activar los avisos.">
+                        Cómo ver tus turnos por día y por semana, agendar, bloquear un horario, cambiar o cancelar un turno y activar los avisos.
                     </p>
                 </div>
 
                 <div class="photo-space">
-                    <img src="https://sintomasoftware.com.ar/assets/cargarsesion.png" alt="Instructivo vista de la App">
+                    <picture>
+                        <source media="(max-width: 700px)" srcset="https://sintomasoftware.com.ar/assets/imagenes/agenda-celular.webp" data-neutro-srcset="https://sintomasoftware.com.ar/assets/imagenes/agenda-celular-lat.webp">
+                        <img src="https://sintomasoftware.com.ar/assets/imagenes/agenda.webp" data-neutro-src="https://sintomasoftware.com.ar/assets/imagenes/agenda-lat.webp" alt="La pantalla Agenda de Gestión PSI, con una explicación breve de cada parte">
+                    </picture>
                 </div>
             </div>
 
@@ -194,6 +197,8 @@
     cada('data-neutro', function (e, v) { e.innerHTML = v; });
     cada('data-neutro-ph', function (e, v) { e.placeholder = v; });
     cada('data-neutro-href', function (e, v) { e.href = v; });
+    cada('data-neutro-srcset', function (e, v) { e.srcset = v; });
+    cada('data-neutro-src', function (e, v) { e.src = v; });
   } finally { h.className = h.className.replace(' preparando', ''); }
 })();
 </script>
