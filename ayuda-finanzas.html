@@ -136,6 +136,7 @@
   .fuera-ar [data-solo-ar] { display: none !important; }
   html:not(.fuera-ar) [data-solo-fuera] { display: none !important; }
   .preparando body { visibility: hidden; }
+  .tutorial-otro { margin-top: 70px !important; padding-top: 70px; border-top: 1px solid rgba(162,155,254,0.15); }
 </style>
 </head>
 <body>
@@ -149,7 +150,7 @@
     <main class="tutorial-container">
         <header class="section-header">
             <h1>Gestión <span>Financiera</span></h1>
-            <p data-neutro="Mira quién te debe y registra cada cobro.">Mirá quién te debe y registrá cada cobro.</p>
+            <p data-neutro="Mira quién te debe, cuánto cobraste y cuánto trabajaste.">Mirá quién te debe, cuánto cobraste y cuánto trabajaste.</p>
         </header>
 
         <section class="tutorial-grid">
@@ -177,6 +178,37 @@
                     <picture>
                         <source media="(max-width: 700px)" srcset="https://sintomasoftware.com.ar/assets/imagenes/deudores-celular.webp" data-neutro-srcset="https://sintomasoftware.com.ar/assets/imagenes/deudores-celular-lat.webp">
                         <img src="https://sintomasoftware.com.ar/assets/imagenes/deudores.webp" data-neutro-src="https://sintomasoftware.com.ar/assets/imagenes/deudores-lat.webp" alt="La pantalla Deudores de Gestión PSI, con una explicación breve de cada parte">
+                    </picture>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="tutorial-grid tutorial-otro">
+
+            <div class="video-wrapper">
+                <div class="video-frame">
+                    <iframe 
+                        src="https://www.youtube.com/embed/9gUoRrF-KRQ?rel=0&modestbranding=1" data-neutro-src="https://www.youtube.com/embed/DJwVKzJFj_s?rel=0&modestbranding=1" 
+                        title="Diaria, Semanal y Resumen Mensual" loading="lazy" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="content-column">
+                <div class="video-info">
+                    <span class="video-caption"><i class="fas fa-chart-line"></i> Diaria, Semanal y Resumen Mensual</span>
+                    <p class="video-description" data-neutro="Los tres reportes sirven para ver cuánto trabajaste, cuánto cobraste y cuánto te deben: solo cambia el período. Diaria y Semanal muestran sesión por sesión; Resumen Mensual suma todo el mes por seguro.">
+                        Los tres reportes sirven para ver cuánto trabajaste, cuánto cobraste y cuánto te deben: solo cambia el período. Diaria y Semanal muestran sesión por sesión; Resumen Mensual suma todo el mes por prepaga.
+                    </p>
+                </div>
+
+                <div class="photo-space">
+                    <picture>
+                        <source media="(max-width: 700px)" srcset="https://sintomasoftware.com.ar/assets/imagenes/reportes-celular.webp" data-neutro-srcset="https://sintomasoftware.com.ar/assets/imagenes/reportes-celular-lat.webp">
+                        <img src="https://sintomasoftware.com.ar/assets/imagenes/reportes.webp" data-neutro-src="https://sintomasoftware.com.ar/assets/imagenes/reportes-lat.webp" alt="La pantalla Resumen Mensual de Gestión PSI, con una explicación breve de cada parte">
                     </picture>
                 </div>
             </div>
